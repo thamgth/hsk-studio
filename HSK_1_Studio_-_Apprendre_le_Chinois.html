@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HSK 1 Studio — Édition 300 Mots</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              washi: '#F9F7F3',
+              ink: '#161615',
+              stonegray: '#66645E',
+              vermilion: {
+                DEFAULT: '#C93B2B',
+                dark: '#A82A1C',
+                soft: '#FBF1EF'
+              },
+              jade: {
+                DEFAULT: '#1F6E58',
+                light: '#2B8E73',
+                soft: '#EEF6F3'
+              },
+              gold: {
+                DEFAULT: '#C6923A',
+                soft: '#FBF5EA'
+              }
+            },
+            fontFamily: {
+              serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+              hanzi: ['"Noto Serif SC"', 'serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    :root {
+      --washi: #F9F7F3;
+      --ink: #161615;
+      --vermilion: #C93B2B;
+      --vermilion-dark: #A82A1C;
+      --jade: #1F6E58;
+      --gold: #C6923A;
+    }
+
+    body {
+      background-color: var(--washi);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    /* Subtle Washi paper grain overlay */
+    .washi-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Editorial architectural card */
+    .studio-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 19, 0.08);
+      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03), 0 8px 24px -6px rgba(20, 20, 19, 0.05);
+    }
+
+    .studio-card-hover {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .studio-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(20, 20, 19, 0.14);
+      box-shadow: 0 4px 8px rgba(20, 20, 19, 0.04), 0 18px 36px -10px rgba(20, 20, 19, 0.09);
+    }
+
+    /* Vermilion primary gradient button */
+    .btn-vermilion {
+      background: linear-gradient(180deg, #C93B2B 0%, #A82A1C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(168, 42, 28, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .btn-vermilion:hover {
+      background: linear-gradient(180deg, #D24232 0%, #9E2518 100%);
+      box-shadow: 0 4px 12px rgba(201, 59, 43, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Traditional Chinese Seal (印章) */
+    .chinese-seal {
+      background: linear-gradient(145deg, #CF3F2F 0%, #A82A1C 100%);
+      border-radius: 7px 9px 8px 7px;
+      box-shadow: 0 2px 8px rgba(201, 59, 43, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.32);
+    }
+
+    /* Glassmorphism Header & Mobile Nav */
+    .glass-header {
+      background: rgba(249, 247, 243, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(20, 20, 19, 0.07);
+    }
+    .glass-bottom-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(20, 20, 19, 0.08);
+    }
+
+    /* Tone colors */
+    .tone-1 { color: #1D4ED8; }
+    .tone-2 { color: #1F6E58; }
+    .tone-3 { color: #7C3AED; }
+    .tone-4 { color: #C93B2B; }
+    .tone-5 { color: #66645E; }
+
+    /* Shorts vertical snap container */
+    .shorts-feed {
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .shorts-feed::-webkit-scrollbar { display: none; }
+    .short-card {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    /* Audio wave pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      75% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .audio-playing {
+      position: relative;
+    }
+    .audio-playing::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid #C93B2B;
+      animation: pulseRing 1.05s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: gentleShake 0.3s ease-in-out; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Lesson card button slide-fill on hover */
+    .lesson-cta-secondary {
+      background: #F9F7F3;
+      border: 1px solid rgba(20, 20, 19, 0.1);
+      color: #161615;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .lesson-cta-secondary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #C93B2B 0%, #A82A1C 100%);
+      transform: translateX(-101%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+    .group:hover .lesson-cta-secondary::before {
+      transform: translateX(0);
+    }
+    .group:hover .lesson-cta-secondary {
+      color: #FFFFFF;
+      border-color: #C93B2B;
+    }
+
+    /* Compatibility definitions for utilities not present in Tailwind v3 CDN */
+    .shadow-2xs {
+      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
+    }
+    .shadow-xs {
+      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.06), 0 1px 2px -1px rgba(20, 20, 19, 0.04);
+    }
+    .backdrop-blur-xs {
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-vermilion/15 selection:text-vermilion">
+  <!-- Subtle Washi paper grain -->
+  <div class="washi-grain" aria-hidden="true"></div>
+
+  <!-- FLOATING GLASSMORPHISM HEADER -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Left: Traditional Chinese Seal + Brand -->
+      <button onclick="navigate('lessons')" class="flex items-center gap-2 sm:gap-3 text-left group shrink-0 min-w-0">
+        <div class="chinese-seal w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white font-hanzi font-semibold text-base sm:text-xl shrink-0 group-hover:scale-105 transition-transform duration-300">
+          汉
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-[13px] sm:text-base tracking-tight text-ink leading-none whitespace-nowrap">HSK 1 Studio</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-semibold tracking-[0.12em] uppercase bg-ink/[0.05] text-stonegray border border-ink/[0.06]">
+              Édition 300 mots
+            </span>
+          </div>
+          <p class="text-[11px] text-stonegray mt-1 hidden sm:block">Mandarin contemporain • Méthode progressive</p>
+        </div>
+      </button>
+
+      <!-- Center: Desktop Pill Navigation -->
+      <nav class="hidden lg:flex items-center relative bg-ink/[0.045] p-1 rounded-full border border-ink/[0.06]" id="desktop-nav">
+        <button data-nav="lessons" onclick="navigate('lessons')" class="nav-btn-desktop flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-300">
+          <span class="nav-icon"></span>
+          <span>Leçons</span>
+        </button>
+        <button data-nav="flashcards" onclick="navigate('flashcards')" class="nav-btn-desktop flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-300">
+          <span class="nav-icon"></span>
+          <span>Flashcards</span>
+        </button>
+        <button data-nav="shorts" onclick="navigate('shorts')" class="nav-btn-desktop flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-300">
+          <span class="nav-icon"></span>
+          <span>Shorts</span>
+        </button>
+        <button data-nav="lexique" onclick="navigate('lexique')" class="nav-btn-desktop flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-300">
+          <span class="nav-icon"></span>
+          <span>Lexique</span>
+        </button>
+      </nav>
+
+      <!-- Right: Circular Mastered Gauge, Streak, Global Pinyin Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Mini Circular SVG Gauge (Mastered / 300) -->
+        <button onclick="navigate('lexique')" class="flex items-center gap-1.5 sm:gap-2 bg-white border border-ink/[0.08] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full shadow-2xs hover:border-ink/20 transition-all whitespace-nowrap shrink-0" title="Mots maîtrisés sur 300">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 -rotate-90 shrink-0" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(22,22,21,0.08)" stroke-width="2.5"></circle>
+            <circle id="header-gauge-ring" cx="12" cy="12" r="9" fill="none" stroke="#1F6E58" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55" class="transition-all duration-500"></circle>
+          </svg>
+          <span class="text-[11px] sm:text-xs font-semibold text-ink tabular-nums"><span id="header-mastered-count">0</span><span class="text-stonegray font-normal">/300</span></span>
+        </button>
+
+        <!-- Brushed Gold Streak Badge -->
+        <div class="flex items-center gap-1 sm:gap-1.5 bg-gold-soft border border-gold/25 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full whitespace-nowrap shrink-0" title="Série de jours actifs">
+          <svg class="w-3.5 h-3.5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span id="header-streak" class="text-[11px] sm:text-xs font-semibold text-ink tabular-nums">0</span>
+        </div>
+
+        <!-- Global Pinyin Quick Toggle -->
+        <button id="global-pinyin-btn" onclick="toggleGlobalPinyin()" class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium border transition-all duration-300 whitespace-nowrap shrink-0" title="Basculer l'affichage global du Pinyin">
+          <span id="global-pinyin-icon" class="flex items-center shrink-0"></span>
+          <span id="global-pinyin-label" class="hidden sm:inline">Pinyin : Masqué</span>
+          <span id="global-pinyin-short" class="sm:hidden">Pinyin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="app-main" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-28 lg:pb-16">
+    <!-- Dynamic view injected here -->
+  </main>
+
+  <!-- MOBILE GLASSMORPHISM BOTTOM NAVIGATION -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-bottom-nav px-2 pb-safe">
+    <div class="grid grid-cols-4 h-16 max-w-md mx-auto">
+      <button data-nav="lessons" onclick="navigate('lessons')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 transition-colors">
+        <span class="nav-icon"></span>
+        <span class="text-[11px] font-medium">Leçons</span>
+      </button>
+      <button data-nav="flashcards" onclick="navigate('flashcards')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 transition-colors">
+        <span class="nav-icon"></span>
+        <span class="text-[11px] font-medium">Flashcards</span>
+      </button>
+      <button data-nav="shorts" onclick="navigate('shorts')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 transition-colors">
+        <span class="nav-icon"></span>
+        <span class="text-[11px] font-medium">Shorts</span>
+      </button>
+      <button data-nav="lexique" onclick="navigate('lexique')" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 transition-colors">
+        <span class="nav-icon"></span>
+        <span class="text-[11px] font-medium">Lexique</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg max-w-sm text-center border border-white/10">
+  </div>
+
+<script>
+/* ============================================================================
+   1. MINIMALIST LUCIDE SVG ICON LIBRARY (ZERO EMOJIS)
+   ============================================================================ */
+const ICONS = {
+  bookOpen: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  layers: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  smartphonePlay: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>',
+  search: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  eye: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>',
+  volume: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  slow: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  arrowRight: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  arrowLeft: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
+  rotateCcw: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+  check: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  x: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  bookmark: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+  chevronUp: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
+  chevronDown: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  // 10 Theme Icons
+  t1: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+  t2: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>',
+  t3: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  t4: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+  t5: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  t6: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>',
+  t7: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  t8: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  t9: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+  t10: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>',
+  // 10 Additional Theme Icons (Lessons 11-20)
+  t11: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+  t12: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  t13: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  t14: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+  t15: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  t16: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  t17: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  t18: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+  t19: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>',
+  t20: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>'
+};
+
+/* ============================================================================
+   2. 20 THEMES & COMPLETE 300 WORDS (150 INITIAL + 150 EXTENSION)
+   Note: IDs 1-150 and Themes 1-10 remain strictly unchanged to preserve saved progress.
+   ============================================================================ */
+const THEMES = [
+  { id: 1, num: '01', icon: 't1', watermark: '你好', title: 'Salutations & Bases', desc: 'Dire bonjour, remercier, s’excuser et maîtriser les pronoms essentiels.' },
+  { id: 2, num: '02', icon: 't2', watermark: '一二三', title: 'Chiffres & Quantités', desc: 'Compter de zéro à dix, exprimer l’âge, les prix et les quantités.' },
+  { id: 3, num: '03', icon: 't3', watermark: '家人', title: 'Famille & Personnes', desc: 'Présenter ses proches, ses amis, les métiers et demander un nom.' },
+  { id: 4, num: '04', icon: 't4', watermark: '时间', title: 'Temps & Dates', desc: 'Se situer dans la journée, la semaine, les mois, les années et l’heure.' },
+  { id: 5, num: '05', icon: 't5', watermark: '交通', title: 'Lieux & Transports', desc: 'S’orienter en ville, indiquer une position et prendre les transports.' },
+  { id: 6, num: '06', icon: 't6', watermark: '饮食', title: 'Nourriture & Boissons', desc: 'Commander au restaurant, manger, boire et exprimer ses préférences.' },
+  { id: 7, num: '07', icon: 't7', watermark: '日常', title: 'Actions Quotidiennes', desc: 'Les verbes indispensables pour agir, acheter, téléphoner et se reposer.' },
+  { id: 8, num: '08', icon: 't8', watermark: '学习', title: 'École, Travail & Loisirs', desc: 'Étudier le mandarin, lire, écrire, travailler et profiter des loisirs.' },
+  { id: 9, num: '09', icon: 't9', watermark: '生活', title: 'Descriptions, Météo & Objets', desc: 'Décrire la météo, les objets de la maison, les animaux et les tailles.' },
+  { id: 10, num: '10', icon: 't10', watermark: '表达', title: 'Grammaire, Questions & Expressions', desc: 'Relier ses idées, poser des questions précises et nuancer ses phrases.' },
+  // Extension: 10 additional thematic lessons (Words 151-300)
+  { id: 11, num: '11', icon: 't11', watermark: '亲友', title: 'Famille Élargie & Relations', desc: 'Frères, sœurs, conjoints, politesse et pronoms complémentaires.' },
+  { id: 12, num: '12', icon: 't12', watermark: '百千', title: 'Grands Nombres, Mesures & Temps', desc: 'Compter jusqu’aux milliers, exprimer la durée, les dates et l’anniversaire.' },
+  { id: 13, num: '13', icon: 't13', watermark: '城市', title: 'Ville, Voyage & Direction', desc: 'Se déplacer à l’aéroport, en bus ou à vélo et indiquer les directions.' },
+  { id: 14, num: '14', icon: 't14', watermark: '美味', title: 'Gastronomie & Boissons', desc: 'Enrichir ses commandes : café, nouilles, poisson, saveurs et repas.' },
+  { id: 15, num: '15', icon: 't15', watermark: '身体', title: 'Corps, Santé & Sport', desc: 'Parler de sa santé, de son énergie et pratiquer sports et loisirs.' },
+  { id: 16, num: '16', icon: 't16', watermark: '行动', title: 'Verbes Essentiels du Quotidien', desc: 'Donner, chercher, aider, préparer, entrer, sortir et accomplir des actions.' },
+  { id: 17, num: '17', icon: 't17', watermark: '校园', title: 'Études, Communication & Pensée', desc: 'Poser des questions, répondre, comprendre, espérer et réussir ses examens.' },
+  { id: 18, num: '18', icon: 't18', watermark: '色彩', title: 'Couleurs, Objets & Nature', desc: 'Nommer les couleurs, les objets courants, le ciel, la neige et les fleurs.' },
+  { id: 19, num: '19', icon: 't19', watermark: '对比', title: 'Adjectifs & Nuances', desc: 'Comparer les prix, la vitesse, la difficulté et qualifier avec précision.' },
+  { id: 20, num: '20', icon: 't20', watermark: '语法', title: 'Particules & Connecteurs', desc: 'Maîtriser les particules clés (吗, 了, 过) et structurer des phrases fluides.' }
+];
+
+// 300 words total (15 per theme). First 150 words keep IDs 1..150 untouched.
+// Format: [hanzi, pinyin, tones[], en, fr, themeId, exHanzi, exPinyin, exEn, exFr]
+const RAW_WORDS = [
+  // Theme 1: Salutations & Bases (15)
+  ['你好', 'nǐ hǎo', [3,3], 'hello', 'bonjour', 1, '你好！很高兴认识你。', 'Nǐ hǎo! Hěn gāoxìng rènshi nǐ.', 'Hello! Nice to meet you.', 'Bonjour ! Ravi de te rencontrer.'],
+  ['我', 'wǒ', [3], 'I / me', 'je / moi', 1, '我是学生。', 'Wǒ shì xuésheng.', 'I am a student.', 'Je suis étudiant.'],
+  ['你', 'nǐ', [3], 'you', 'tu / toi', 1, '你好吗？', 'Nǐ hǎo ma?', 'How are you?', 'Comment vas-tu ?'],
+  ['他', 'tā', [1], 'he / him', 'il / lui', 1, '他是我的朋友。', 'Tā shì wǒ de péngyou.', 'He is my friend.', 'Il est mon ami.'],
+  ['她', 'tā', [1], 'she / her', 'elle', 1, '她是老师。', 'Tā shì lǎoshī.', 'She is a teacher.', 'Elle est professeure.'],
+  ['我们', 'wǒ men', [3,5], 'we / us', 'nous', 1, '我们去学校。', 'Wǒmen qù xuéxiào.', 'We go to school.', 'Nous allons à l’école.'],
+  ['谢谢', 'xiè xie', [4,5], 'thank you', 'merci', 1, '谢谢你的茶！', 'Xièxie nǐ de chá!', 'Thank you for your tea!', 'Merci pour ton thé !'],
+  ['不客气', 'bú kè qi', [2,4,5], 'you’re welcome', 'de rien', 1, '不客气！', 'Bú kèqi!', 'You’re welcome!', 'Je vous en prie !'],
+  ['对不起', 'duì bu qǐ', [4,5,3], 'sorry', 'désolé', 1, '对不起，我来晚了。', 'Duìbuqǐ, wǒ lái wǎn le.', 'Sorry, I am late.', 'Désolé, je suis en retard.'],
+  ['没关系', 'méi guān xi', [2,1,5], 'it doesn’t matter', 'ce n’est pas grave', 1, '没关系，请坐。', 'Méi guānxi, qǐng zuò.', 'It’s okay, please sit.', 'Ce n’est pas grave, assieds-toi.'],
+  ['再见', 'zài jiàn', [4,4], 'goodbye', 'au revoir', 1, '明天再见！', 'Míngtiān zài jiàn!', 'See you tomorrow!', 'À demain !'],
+  ['请', 'qǐng', [3], 'please / to invite', 's’il vous plaît / inviter', 1, '请喝水。', 'Qǐng hē shuǐ.', 'Please drink water.', 'Veuillez boire de l’eau.'],
+  ['是', 'shì', [4], 'to be', 'être', 1, '我是中国人。', 'Wǒ shì Zhōngguórén.', 'I am Chinese.', 'Je suis Chinois.'],
+  ['不', 'bù', [4], 'no / not', 'ne... pas / non', 1, '我不是医生。', 'Wǒ bú shì yīshēng.', 'I am not a doctor.', 'Je ne suis pas médecin.'],
+  ['喂', 'wèi', [4], 'hello (on phone)', 'allô', 1, '喂，你是王老师吗？', 'Wèi, nǐ shì Wáng lǎoshī ma?', 'Hello, are you Teacher Wang?', 'Allô, êtes-vous le professeur Wang ?'],
+
+  // Theme 2: Chiffres & Quantités (15)
+  ['一', 'yī', [1], 'one', 'un', 2, '我有一个苹果。', 'Wǒ yǒu yí gè píngguǒ.', 'I have one apple.', 'J’ai une pomme.'],
+  ['二', 'èr', [4], 'two', 'deux', 2, '十二月很冷。', 'Shí’èr yuè hěn lěng.', 'December is very cold.', 'Décembre est très froid.'],
+  ['三', 'sān', [1], 'three', 'trois', 2, '我有三本书。', 'Wǒ yǒu sān běn shū.', 'I have three books.', 'J’ai trois livres.'],
+  ['四', 'sì', [4], 'four', 'quatre', 2, '现在四点了。', 'Xiànzài sì diǎn le.', 'It is four o’clock now.', 'Il est quatre heures maintenant.'],
+  ['五', 'wǔ', [3], 'five', 'cinq', 2, '五块钱。', 'Wǔ kuài qián.', 'Five yuan.', 'Cinq yuans.'],
+  ['六', 'liù', [4], 'six', 'six', 2, '星期六我不工作。', 'Xīngqīliù wǒ bù gōngzuò.', 'I don’t work on Saturday.', 'Je ne travaille pas samedi.'],
+  ['七', 'qī', [1], 'seven', 'sept', 2, '七点见。', 'Qī diǎn jiàn.', 'See you at seven.', 'On se voit à sept heures.'],
+  ['八', 'bā', [1], 'eight', 'huit', 2, '她今年八岁。', 'Tā jīnnián bā suì.', 'She is eight years old this year.', 'Elle a huit ans cette année.'],
+  ['九', 'jiǔ', [3], 'nine', 'neuf', 2, '九月天气很好。', 'Jiǔ yuè tiānqì hěn hǎo.', 'September weather is great.', 'Le temps en septembre est très beau.'],
+  ['十', 'shí', [2], 'ten', 'dix', 2, '十个学生。', 'Shí gè xuésheng.', 'Ten students.', 'Dix étudiants.'],
+  ['零', 'líng', [2], 'zero', 'zéro', 2, '现在是十点零五分。', 'Xiànzài shì shí diǎn líng wǔ fēn.', 'It is 10:05 now.', 'Il est 10h05 maintenant.'],
+  ['个', 'gè', [4], 'general measure word', 'classificateur général', 2, '这个人是谁？', 'Zhège rén shì shéi?', 'Who is this person?', 'Qui est cette personne ?'],
+  ['岁', 'suì', [4], 'years old', 'ans (âge)', 2, '你今年几岁？', 'Nǐ jīnnián jǐ suì?', 'How old are you this year?', 'Quel âge as-tu cette année ?'],
+  ['块', 'kuài', [4], 'yuan (currency)', 'yuan (monnaie)', 2, '十块钱。', 'Shí kuài qián.', 'Ten yuan.', 'Dix yuans.'],
+  ['些', 'xiē', [1], 'some / a few', 'quelques', 2, '这些苹果很好吃。', 'Zhèxiē píngguǒ hěn hǎochī.', 'These apples are tasty.', 'Ces pommes sont délicieuses.'],
+
+  // Theme 3: Famille & Personnes (15)
+  ['爸爸', 'bà ba', [4,5], 'father / dad', 'papa / père', 3, '我爸爸是医生。', 'Wǒ bàba shì yīshēng.', 'My dad is a doctor.', 'Mon père est médecin.'],
+  ['妈妈', 'mā ma', [1,5], 'mother / mom', 'maman / mère', 3, '妈妈在做饭。', 'Māma zài zuòfàn.', 'Mom is cooking.', 'Maman prépare le repas.'],
+  ['儿子', 'ér zi', [2,5], 'son', 'fils', 3, '她儿子很喜欢看书。', 'Tā érzi hěn xǐhuan kànshū.', 'Her son likes reading.', 'Son fils aime beaucoup lire.'],
+  ['女儿', 'nǚ ér', [3,2], 'daughter', 'fille (enfant)', 3, '我女儿今年五岁。', 'Wǒ nǚ’ér jīnnián wǔ suì.', 'My daughter is 5 years old.', 'Ma fille a cinq ans cette année.'],
+  ['朋友', 'péng you', [2,5], 'friend', 'ami(e)', 3, '他是我的好朋友。', 'Tā shì wǒ de hǎo péngyou.', 'He is my good friend.', 'C’est mon bon ami.'],
+  ['同学', 'tóng xué', [2,2], 'classmate', 'camarade de classe', 3, '我们是同学。', 'Wǒmen shì tóngxué.', 'We are classmates.', 'Nous sommes camarades de classe.'],
+  ['老师', 'lǎo shī', [3,1], 'teacher', 'professeur', 3, '李老师教汉语。', 'Lǐ lǎoshī jiāo Hànyǔ.', 'Teacher Li teaches Chinese.', 'Le professeur Li enseigne le chinois.'],
+  ['学生', 'xué sheng', [2,5], 'student', 'étudiant / élève', 3, '学校有很多学生。', 'Xuéxiào yǒu hěn duō xuésheng.', 'The school has many students.', 'Il y a beaucoup d’élèves à l’école.'],
+  ['医生', 'yī shēng', [1,1], 'doctor', 'médecin', 3, '医生在医院工作。', 'Yīshēng zài yīyuàn gōngzuò.', 'Doctors work in hospitals.', 'Les médecins travaillent à l’hôpital.'],
+  ['先生', 'xiān sheng', [1,5], 'Mr. / sir', 'Monsieur', 3, '王先生，你好！', 'Wáng xiānsheng, nǐ hǎo!', 'Hello, Mr. Wang!', 'Bonjour Monsieur Wang !'],
+  ['小姐', 'xiǎo jie', [3,5], 'Miss', 'Mademoiselle', 3, '这位小姐很漂亮。', 'Zhè wèi xiǎojie hěn piàoliang.', 'This young lady is pretty.', 'Cette demoiselle est très jolie.'],
+  ['人', 'rén', [2], 'person / people', 'personne / gens', 3, '这里人很多。', 'Zhèlǐ rén hěn duō.', 'There are many people here.', 'Il y a beaucoup de monde ici.'],
+  ['名字', 'míng zi', [2,5], 'name', 'prénom / nom', 3, '你叫什么名字？', 'Nǐ jiào shénme míngzi?', 'What is your name?', 'Comment t’appelles-tu ?'],
+  ['叫', 'jiào', [4], 'to be called / to call', 's’appeler / appeler', 3, '我叫大卫。', 'Wǒ jiào Dàwèi.', 'My name is David.', 'Je m’appelle David.'],
+  ['认识', 'rèn shi', [4,5], 'to know (a person)', 'connaître (quelqu’un)', 3, '我认识他。', 'Wǒ rènshi tā.', 'I know him.', 'Je le connais.'],
+
+  // Theme 4: Temps & Dates (15)
+  ['今天', 'jīn tiān', [1,1], 'today', 'aujourd’hui', 4, '今天天气很好。', 'Jīntiān tiānqì hěn hǎo.', 'The weather is nice today.', 'Il fait très beau aujourd’hui.'],
+  ['明天', 'míng tiān', [2,1], 'tomorrow', 'demain', 4, '明天我去北京。', 'Míngtiān wǒ qù Běijīng.', 'Tomorrow I go to Beijing.', 'Demain je vais à Pékin.'],
+  ['昨天', 'zuó tiān', [2,1], 'yesterday', 'hier', 4, '昨天下雨了。', 'Zuótiān xiàyǔ le.', 'It rained yesterday.', 'Il a plu hier.'],
+  ['上午', 'shàng wǔ', [4,3], 'morning', 'matin', 4, '我上午去商店。', 'Wǒ shàngwǔ qù shāngdiàn.', 'I go to the shop in the morning.', 'Je vais au magasin le matin.'],
+  ['中午', 'zhōng wǔ', [1,3], 'noon', 'midi', 4, '中午我们吃米饭。', 'Zhōngwǔ wǒmen chī mǐfàn.', 'At noon we eat rice.', 'À midi nous mangeons du riz.'],
+  ['下午', 'xià wǔ', [4,3], 'afternoon', 'après-midi', 4, '下午我有汉语课。', 'Xiàwǔ wǒ yǒu Hànyǔ kè.', 'I have Chinese class this afternoon.', 'Cet après-midi j’ai cours de chinois.'],
+  ['年', 'nián', [2], 'year', 'année', 4, '我明年去中国。', 'Wǒ míngnián qù Zhōngguó.', 'I am going to China next year.', 'Je vais en Chine l’année prochaine.'],
+  ['月', 'yuè', [4], 'month', 'mois', 4, '今天是五月一号。', 'Jīntiān shì wǔ yuè yī hào.', 'Today is May 1st.', 'Aujourd’hui c’est le 1er mai.'],
+  ['日', 'rì', [4], 'day / date', 'jour / date', 4, '九月十日。', 'Jiǔ yuè shí rì.', 'September 10th.', 'Le 10 septembre.'],
+  ['星期', 'xīng qī', [1,1], 'week', 'semaine', 4, '今天星期几？', 'Jīntiān xīngqī jǐ?', 'What day of the week is it?', 'Quel jour de la semaine sommes-nous ?'],
+  ['点', 'diǎn', [3], 'o’clock', 'heure (horloge)', 4, '现在八点了。', 'Xiànzài bā diǎn le.', 'It is 8 o’clock now.', 'Il est huit heures.'],
+  ['分钟', 'fēn zhōng', [1,1], 'minute', 'minute', 4, '请等十分钟。', 'Qǐng děng shí fēnzhōng.', 'Please wait ten minutes.', 'Veuillez attendre dix minutes.'],
+  ['现在', 'xiàn zài', [4,4], 'now', 'maintenant', 4, '你现在在哪儿？', 'Nǐ xiànzài zài nǎr?', 'Where are you now?', 'Où es-tu maintenant ?'],
+  ['时候', 'shí hou', [2,5], 'time / moment', 'moment / quand', 4, '你什么时候回来？', 'Nǐ shénme shíhou huílái?', 'When will you come back?', 'Quand reviens-tu ?'],
+  ['前面', 'qián miàn', [2,4], 'in front', 'devant', 4, '前面有一个饭店。', 'Qiánmiàn yǒu yí gè fàndiàn.', 'There is a restaurant ahead.', 'Il y a un restaurant devant.'],
+
+  // Theme 5: Lieux & Transports (15)
+  ['中国', 'zhōng guó', [1,2], 'China', 'Chine', 5, '我爱中国。', 'Wǒ ài Zhōngguó.', 'I love China.', 'J’aime la Chine.'],
+  ['北京', 'běi jīng', [3,1], 'Beijing', 'Pékin', 5, '北京很大。', 'Běijīng hěn dà.', 'Beijing is very big.', 'Pékin est très grande.'],
+  ['学校', 'xué xiào', [2,4], 'school', 'école', 5, '学校在前面。', 'Xuéxiào zài qiánmiàn.', 'The school is ahead.', 'L’école est devant.'],
+  ['医院', 'yī yuàn', [1,4], 'hospital', 'hôpital', 5, '他在医院工作。', 'Tā zài yīyuàn gōngzuò.', 'He works at the hospital.', 'Il travaille à l’hôpital.'],
+  ['商店', 'shāng diàn', [1,4], 'shop / store', 'magasin', 5, '商店在学校后面。', 'Shāngdiàn zài xuéxiào hòumiàn.', 'The shop is behind the school.', 'Le magasin est derrière l’école.'],
+  ['火车站', 'huǒ chē zhàn', [3,1,4], 'train station', 'gare ferroviaire', 5, '火车站在哪儿？', 'Huǒchēzhàn zài nǎr?', 'Where is the train station?', 'Où est la gare ?'],
+  ['家', 'jiā', [1], 'home / family', 'maison / famille', 5, '我现在在家。', 'Wǒ xiànzài zài jiā.', 'I am at home now.', 'Je suis à la maison maintenant.'],
+  ['出租车', 'chū zū chē', [1,1,1], 'taxi', 'taxi', 5, '我们坐出租车去。', 'Wǒmen zuò chūzūchē qù.', 'We take a taxi to go.', 'Nous y allons en taxi.'],
+  ['飞机', 'fēi jī', [1,1], 'airplane', 'avion', 5, '他坐飞机去北京。', 'Tā zuò fēijī qù Běijīng.', 'He flies to Beijing.', 'Il prend l’avion pour Pékin.'],
+  ['坐', 'zuò', [4], 'to sit / take transport', 's’asseoir / prendre', 5, '请坐！', 'Qǐng zuò!', 'Please sit down!', 'Asseyez-vous je vous prie !'],
+  ['去', 'qù', [4], 'to go', 'aller', 5, '我去学校。', 'Wǒ qù xuéxiào.', 'I go to school.', 'Je vais à l’école.'],
+  ['来', 'lái', [2], 'to come', 'venir', 5, '他明天来我家。', 'Tā míngtiān lái wǒ jiā.', 'He comes to my home tomorrow.', 'Il vient chez moi demain.'],
+  ['回', 'huí', [2], 'to return', 'rentrer / revenir', 5, '我六点回家。', 'Wǒ liù diǎn huí jiā.', 'I go home at six.', 'Je rentre à la maison à six heures.'],
+  ['后面', 'hòu miàn', [4,4], 'behind', 'derrière', 5, '他在我后面。', 'Tā zài wǒ hòumiàn.', 'He is behind me.', 'Il est derrière moi.'],
+  ['里', 'lǐ', [3], 'inside', 'dedans / dans', 5, '杯子里有茶。', 'Bēizi lǐ yǒu chá.', 'There is tea in the cup.', 'Il y a du thé dans la tasse.'],
+
+  // Theme 6: Nourriture & Boissons (15)
+  ['水', 'shuǐ', [3], 'water', 'eau', 6, '我想喝水。', 'Wǒ xiǎng hē shuǐ.', 'I want to drink water.', 'Je veux boire de l’eau.'],
+  ['茶', 'chá', [2], 'tea', 'thé', 6, '爸爸喜欢喝茶。', 'Bàba xǐhuan hē chá.', 'Dad likes drinking tea.', 'Papa aime boire du thé.'],
+  ['米饭', 'mǐ fàn', [3,4], 'cooked rice', 'riz cuit', 6, '我爱吃米饭。', 'Wǒ ài chī mǐfàn.', 'I love eating rice.', 'J’adore manger du riz.'],
+  ['菜', 'cài', [4], 'dish / vegetable', 'plat / légume', 6, '中国菜很好吃。', 'Zhōngguó cài hěn hǎochī.', 'Chinese food is delicious.', 'La cuisine chinoise est délicieuse.'],
+  ['水果', 'shuǐ guǒ', [3,3], 'fruit', 'fruit', 6, '我想买一点儿水果。', 'Wǒ xiǎng mǎi yìdiǎnr shuǐguǒ.', 'I want to buy some fruit.', 'Je veux acheter un peu de fruits.'],
+  ['苹果', 'píng guǒ', [2,3], 'apple', 'pomme', 6, '这个苹果很大。', 'Zhège píngguǒ hěn dà.', 'This apple is very big.', 'Cette pomme est très grosse.'],
+  ['杯子', 'bēi zi', [1,5], 'cup / glass', 'tasse / verre', 6, '桌子上有两个杯子。', 'Zhuōzi shàng yǒu liǎng gè bēizi.', 'There are two cups on the table.', 'Il y a deux tasses sur la table.'],
+  ['吃', 'chī', [1], 'to eat', 'manger', 6, '你吃苹果吗？', 'Nǐ chī píngguǒ ma?', 'Do you eat apples?', 'Manges-tu des pommes ?'],
+  ['喝', 'hē', [1], 'to drink', 'boire', 6, '请喝茶！', 'Qǐng hē chá!', 'Please drink tea!', 'Veuillez boire du thé !'],
+  ['饭店', 'fàn diàn', [4,4], 'restaurant / hotel', 'restaurant / hôtel', 6, '我们在饭店吃饭。', 'Wǒmen zài fàndiàn chīfàn.', 'We eat at the restaurant.', 'Nous mangeons au restaurant.'],
+  ['想', 'xiǎng', [3], 'to want / to think', 'vouloir / penser', 6, '我想去中国。', 'Wǒ xiǎng qù Zhōngguó.', 'I want to go to China.', 'Je veux aller en Chine.'],
+  ['喜欢', 'xǐ huan', [3,5], 'to like', 'aimer bien', 6, '我喜欢学汉语。', 'Wǒ xǐhuan xué Hànyǔ.', 'I like learning Chinese.', 'J’aime apprendre le chinois.'],
+  ['爱', 'ài', [4], 'to love', 'aimer / adorer', 6, '我爱我的家。', 'Wǒ ài wǒ de jiā.', 'I love my family.', 'J’aime ma famille.'],
+  ['很', 'hěn', [3], 'very', 'très', 6, '今天很热。', 'Jīntiān hěn rè.', 'Today is very hot.', 'Il fait très chaud aujourd’hui.'],
+  ['太', 'tài', [4], 'too / extremely', 'trop / extrêmement', 6, '太好了！', 'Tài hǎo le!', 'That’s great!', 'C’est super !'],
+
+  // Theme 7: Actions Quotidiennes (15)
+  ['做', 'zuò', [4], 'to do / to make', 'faire', 7, '你在做什么？', 'Nǐ zài zuò shénme?', 'What are you doing?', 'Que fais-tu ?'],
+  ['买', 'mǎi', [3], 'to buy', 'acheter', 7, '我想买衣服。', 'Wǒ xiǎng mǎi yīfu.', 'I want to buy clothes.', 'Je veux acheter des vêtements.'],
+  ['钱', 'qián', [2], 'money', 'argent', 7, '这件衣服多少钱？', 'Zhè jiàn yīfu duōshao qián?', 'How much is this outfit?', 'Combien coûte ce vêtement ?'],
+  ['住', 'zhù', [4], 'to live / stay', 'habiter / loger', 7, '我住在北京。', 'Wǒ zhù zài Běijīng.', 'I live in Beijing.', 'J’habite à Pékin.'],
+  ['开', 'kāi', [1], 'to open / to drive', 'ouvrir / conduire', 7, '他会开车。', 'Tā huì kāichē.', 'He can drive a car.', 'Il sait conduire.'],
+  ['打电话', 'dǎ diàn huà', [3,4,4], 'to make a phone call', 'téléphoner', 7, '我给妈妈打电话。', 'Wǒ gěi māma dǎ diànhuà.', 'I call my mom.', 'J’appelle maman.'],
+  ['睡觉', 'shuì jiào', [4,4], 'to sleep', 'dormir', 7, '现在十点了，我要睡觉。', 'Xiànzài shí diǎn le, wǒ yào shuìjiào.', 'It is 10, I will sleep.', 'Il est 10h, je vais dormir.'],
+  ['看见', 'kàn jiàn', [4,4], 'to see', 'voir / apercevoir', 7, '我看见他了。', 'Wǒ kànjiàn tā le.', 'I saw him.', 'Je l’ai vu.'],
+  ['听', 'tīng', [1], 'to listen', 'écouter', 7, '请听我说话。', 'Qǐng tīng wǒ shuōhuà.', 'Please listen to me.', 'Écoute-moi s’il te plaît.'],
+  ['说', 'shuō', [1], 'to speak / say', 'parler / dire', 7, '请再说一遍。', 'Qǐng zài shuō yí biàn.', 'Please say it again.', 'Répète s’il te plaît.'],
+  ['说话', 'shuō huà', [1,4], 'to talk / speak', 'parler / discuter', 7, '他们在说话。', 'Tāmen zài shuōhuà.', 'They are talking.', 'Ils sont en train de parler.'],
+  ['会', 'huì', [4], 'can / know how to', 'savoir faire', 7, '我会说汉语。', 'Wǒ huì shuō Hànyǔ.', 'I can speak Chinese.', 'Je sais parler chinois.'],
+  ['能', 'néng', [2], 'can / be able to', 'pouvoir (capacité)', 7, '我能坐这儿吗？', 'Wǒ néng zuò zhèr ma?', 'Can I sit here?', 'Puis-je m’asseoir ici ?'],
+  ['上', 'shàng', [4], 'up / on', 'sur / haut', 7, '猫在桌子上。', 'Māo zài zhuōzi shàng.', 'The cat is on the table.', 'Le chat est sur la table.'],
+  ['下', 'xià', [4], 'down / under', 'sous / bas', 7, '书在椅子下面。', 'Shū zài yǐzi xiàmiàn.', 'The book is under the chair.', 'Le livre est sous la chaise.'],
+
+  // Theme 8: École, Travail & Loisirs (15)
+  ['工作', 'gōng zuò', [1,4], 'to work / job', 'travailler / travail', 8, '我在北京工作。', 'Wǒ zài Běijīng gōngzuò.', 'I work in Beijing.', 'Je travaille à Pékin.'],
+  ['学习', 'xué xí', [2,2], 'to study / learn', 'étudier / apprendre', 8, '我每天学习汉语。', 'Wǒ měitiān xuéxí Hànyǔ.', 'I study Chinese every day.', 'J’étudie le chinois tous les jours.'],
+  ['看', 'kàn', [4], 'to look / watch / read', 'regarder / lire', 8, '我喜欢看书。', 'Wǒ xǐhuan kànshū.', 'I like reading books.', 'J’aime lire des livres.'],
+  ['读', 'dú', [2], 'to read aloud', 'lire (à voix haute)', 8, '请跟我读。', 'Qǐng gēn wǒ dú.', 'Please read after me.', 'Lis après moi s’il te plaît.'],
+  ['写', 'xiě', [3], 'to write', 'écrire', 8, '我会写汉字。', 'Wǒ huì xiě Hànzì.', 'I can write Chinese characters.', 'Je sais écrire des caractères chinois.'],
+  ['书', 'shū', [1], 'book', 'livre', 8, '这是一本汉语书。', 'Zhè shì yì běn Hànyǔ shū.', 'This is a Chinese book.', 'C’est un livre de chinois.'],
+  ['本', 'běn', [3], 'measure word (books)', 'classificateur (livres)', 8, '我买了两本书。', 'Wǒ mǎi le liǎng běn shū.', 'I bought two books.', 'J’ai acheté deux livres.'],
+  ['汉语', 'hàn yǔ', [4,3], 'Chinese language', 'langue chinoise', 8, '我会说一点儿汉语。', 'Wǒ huì shuō yìdiǎnr Hànyǔ.', 'I can speak a little Chinese.', 'Je sais parler un peu chinois.'],
+  ['字', 'zì', [4], 'character / word', 'caractère chinois', 8, '这个字怎么写？', 'Zhège zì zěnme xiě?', 'How do you write this character?', 'Comment écrit-on ce caractère ?'],
+  ['电脑', 'diàn nǎo', [4,3], 'computer', 'ordinateur', 8, '我用电脑工作。', 'Wǒ yòng diànnǎo gōngzuò.', 'I use a computer to work.', 'J’utilise un ordinateur pour travailler.'],
+  ['电视', 'diàn shì', [4,4], 'television', 'télévision', 8, '妈妈在看电视。', 'Māma zài kàn diànshì.', 'Mom is watching TV.', 'Maman regarde la télévision.'],
+  ['电影', 'diàn yǐng', [4,3], 'movie / film', 'film', 8, '我喜欢看电影。', 'Wǒ xǐhuan kàn diànyǐng.', 'I like watching movies.', 'J’aime regarder des films.'],
+  ['高兴', 'gāo xìng', [1,4], 'happy / glad', 'content / heureux', 8, '认识你很高兴。', 'Rènshi nǐ hěn gāoxìng.', 'Glad to meet you.', 'Ravi de te rencontrer.'],
+  ['好', 'hǎo', [3], 'good / well', 'bon / bien', 8, '好，我们走吧！', 'Hǎo, wǒmen zǒu ba!', 'Okay, let’s go!', 'D’accord, allons-y !'],
+  ['一点儿', 'yì diǎnr', [4,3], 'a little bit', 'un peu', 8, '我会说一点儿汉语。', 'Wǒ huì shuō yìdiǎnr Hànyǔ.', 'I speak a little Chinese.', 'Je parle un peu chinois.'],
+
+  // Theme 9: Descriptions, Météo & Objets (15)
+  ['天气', 'tiān qì', [1,4], 'weather', 'météo / temps', 9, '今天天气很冷。', 'Jīntiān tiānqì hěn lěng.', 'Today the weather is cold.', 'Il fait très froid aujourd’hui.'],
+  ['冷', 'lěng', [3], 'cold', 'froid', 9, '北京冬天很冷。', 'Běijīng dōngtiān hěn lěng.', 'Beijing winter is cold.', 'L’hiver à Pékin est froid.'],
+  ['热', 'rè', [4], 'hot', 'chaud', 9, '喝一点儿热水。', 'Hē yìdiǎnr rè shuǐ.', 'Drink some hot water.', 'Bois un peu d’eau chaude.'],
+  ['下雨', 'xià yǔ', [4,3], 'to rain', 'pleuvoir', 9, '外面在下雨。', 'Wàimiàn zài xiàyǔ.', 'It is raining outside.', 'Il pleut dehors.'],
+  ['漂亮', 'piào liang', [4,5], 'pretty / beautiful', 'joli / beau', 9, '你的衣服很漂亮。', 'Nǐ de yīfu hěn piàoliang.', 'Your clothes are pretty.', 'Tes vêtements sont très jolis.'],
+  ['大', 'dà', [4], 'big / large', 'grand', 9, '这个苹果很大。', 'Zhège píngguǒ hěn dà.', 'This apple is very big.', 'Cette pomme est très grande.'],
+  ['小', 'xiǎo', [3], 'small / little', 'petit', 9, '我的小猫很可爱。', 'Wǒ de xiǎo māo hěn kě’ài.', 'My little cat is cute.', 'Mon petit chat est mignon.'],
+  ['多', 'duō', [1], 'many / much', 'beaucoup', 9, '他有很多书。', 'Tā yǒu hěn duō shū.', 'He has many books.', 'Il a beaucoup de livres.'],
+  ['少', 'shǎo', [3], 'few / little', 'peu', 9, '这里人很少。', 'Zhèlǐ rén hěn shǎo.', 'There are few people here.', 'Il y a peu de monde ici.'],
+  ['桌子', 'zhuō zi', [1,5], 'table / desk', 'table / bureau', 9, '书在桌子上。', 'Shū zài zhuōzi shàng.', 'The book is on the table.', 'Le livre est sur la table.'],
+  ['椅子', 'yǐ zi', [3,5], 'chair', 'chaise', 9, '小猫在椅子下面。', 'Xiǎo māo zài yǐzi xiàmiàn.', 'The kitten is under the chair.', 'Le chaton est sous la chaise.'],
+  ['衣服', 'yī fu', [1,5], 'clothes', 'vêtements', 9, '这件衣服很漂亮。', 'Zhè jiàn yīfu hěn piàoliang.', 'These clothes are pretty.', 'Ce vêtement est très joli.'],
+  ['东西', 'dōng xi', [1,5], 'thing / stuff', 'chose / objet', 9, '我去商店买东西。', 'Wǒ qù shāngdiàn mǎi dōngxi.', 'I go to the store to buy things.', 'Je vais au magasin faire des courses.'],
+  ['猫', 'māo', [1], 'cat', 'chat', 9, '我家有一只小猫。', 'Wǒ jiā yǒu yì zhī xiǎo māo.', 'My home has a little cat.', 'Il y a un petit chat chez moi.'],
+  ['狗', 'gǒu', [3], 'dog', 'chien', 9, '这只小狗很可爱。', 'Zhè zhī xiǎo gǒu hěn kě’ài.', 'This little dog is cute.', 'Ce petit chien est mignon.'],
+
+  // Theme 10: Grammaire, Questions & Expressions (15)
+  ['什么', 'shén me', [2,5], 'what', 'quoi / quel', 10, '你想吃什么？', 'Nǐ xiǎng chī shénme?', 'What do you want to eat?', 'Que veux-tu manger ?'],
+  ['谁', 'shéi', [2], 'who', 'qui', 10, '他是谁？', 'Tā shì shéi?', 'Who is he?', 'Qui est-il ?'],
+  ['哪', 'nǎ', [3], 'which', 'quel / lequel', 10, '你是哪国人？', 'Nǐ shì nǎ guó rén?', 'Which country are you from?', 'De quel pays es-tu ?'],
+  ['哪儿', 'nǎr', [3], 'where', 'où', 10, '你去哪儿？', 'Nǐ qù nǎr?', 'Where are you going?', 'Où vas-tu ?'],
+  ['几', 'jǐ', [3], 'how many (small)', 'combien (petit nombre)', 10, '现在几点？', 'Xiànzài jǐ diǎn?', 'What time is it now?', 'Quelle heure est-il ?'],
+  ['多少', 'duō shao', [1,5], 'how many / how much', 'combien', 10, '这个杯子多少钱？', 'Zhège bēizi duōshao qián?', 'How much is this cup?', 'Combien coûte cette tasse ?'],
+  ['怎么样', 'zěn me yàng', [3,5,4], 'how is it?', 'comment est-ce ?', 10, '今天天气怎么样？', 'Jīntiān tiānqì zěnmeyàng?', 'How is the weather today?', 'Quel temps fait-il aujourd’hui ?'],
+  ['这', 'zhè', [4], 'this', 'ceci / ce', 10, '这是我的书。', 'Zhè shì wǒ de shū.', 'This is my book.', 'C’est mon livre.'],
+  ['那', 'nà', [4], 'that', 'cela / ce...là', 10, '那个人是我老师。', 'Nàge rén shì wǒ lǎoshī.', 'That person is my teacher.', 'Cette personne est mon professeur.'],
+  ['有', 'yǒu', [3], 'to have / there is', 'avoir / il y a', 10, '我有一个哥哥。', 'Wǒ yǒu yí gè gēge.', 'I have an older brother.', 'J’ai un grand frère.'],
+  ['没', 'méi', [2], 'not (have)', 'ne pas avoir', 10, '我没钱。', 'Wǒ méi qián.', 'I have no money.', 'Je n’ai pas d’argent.'],
+  ['和', 'hé', [2], 'and', 'et', 10, '我和你是朋友。', 'Wǒ hé nǐ shì péngyou.', 'You and I are friends.', 'Toi et moi sommes amis.'],
+  ['在', 'zài', [4], 'at / in / (ongoing)', 'être à / en train de', 10, '他在家看书。', 'Tā zài jiā kànshū.', 'He is reading at home.', 'Il lit à la maison.'],
+  ['的', 'de', [5], 'possessive particle', 'particule de possession', 10, '这是我的电脑。', 'Zhè shì wǒ de diànnǎo.', 'This is my computer.', 'C’est mon ordinateur.'],
+  ['都', 'dōu', [1], 'all / both', 'tous / tout', 10, '我们都是学生。', 'Wǒmen dōu shì xuésheng.', 'We are all students.', 'Nous sommes tous étudiants.'],
+
+  // Theme 11: Famille Élargie & Relations (151-165)
+  ['哥哥', 'gē ge', [1,5], 'older brother', 'grand frère', 11, '我哥哥在北京工作。', 'Wǒ gēge zài Běijīng gōngzuò.', 'My older brother works in Beijing.', 'Mon grand frère travaille à Pékin.'],
+  ['姐姐', 'jiě jie', [3,5], 'older sister', 'grande sœur', 11, '姐姐比我大三岁。', 'Jiějie bǐ wǒ dà sān suì.', 'My older sister is three years older than me.', 'Ma grande sœur a trois ans de plus que moi.'],
+  ['弟弟', 'dì di', [4,5], 'younger brother', 'petit frère', 11, '弟弟很喜欢踢足球。', 'Dìdi hěn xǐhuan tī zúqiú.', 'My younger brother loves playing football.', 'Mon petit frère aime jouer au football.'],
+  ['妹妹', 'mèi mei', [4,5], 'younger sister', 'petite sœur', 11, '这是我的妹妹。', 'Zhè shì wǒ de mèimei.', 'This is my younger sister.', 'Voici ma petite sœur.'],
+  ['丈夫', 'zhàng fu', [4,5], 'husband', 'mari', 11, '她丈夫是老师。', 'Tā zhàngfu shì lǎoshī.', 'Her husband is a teacher.', 'Son mari est professeur.'],
+  ['妻子', 'qī zi', [1,5], 'wife', 'épouse / femme', 11, '我妻子喜欢喝茶。', 'Wǒ qīzi xǐhuan hē chá.', 'My wife likes drinking tea.', 'Ma femme aime boire du thé.'],
+  ['孩子', 'hái zi', [2,5], 'child / children', 'enfant', 11, '孩子们在学校学习。', 'Háizimen zài xuéxiào xuéxí.', 'The children study at school.', 'Les enfants étudient à l’école.'],
+  ['男', 'nán', [2], 'male / man', 'homme / masculin', 11, '那个男学生是谁？', 'Nàge nán xuésheng shì shéi?', 'Who is that male student?', 'Qui est cet étudiant ?'],
+  ['女', 'nǚ', [3], 'female / woman', 'femme / féminin', 11, '她是一位女医生。', 'Tā shì yí wèi nǚ yīshēng.', 'She is a female doctor.', 'C’est une femme médecin.'],
+  ['大家', 'dà jiā', [4,1], 'everyone / everybody', 'tout le monde', 11, '大家好，欢迎来到北京！', 'Dàjiā hǎo, huānyíng láidào Běijīng!', 'Hello everyone, welcome to Beijing!', 'Bonjour à tous, bienvenue à Pékin !'],
+  ['您', 'nín', [2], 'you (polite)', 'vous (politesse)', 11, '您好，请问您贵姓？', 'Nín hǎo, qǐngwèn nín guìxìng?', 'Hello, may I ask your surname?', 'Bonjour, quel est votre nom de famille ?'],
+  ['他们', 'tā men', [1,5], 'they / them', 'ils / eux', 11, '他们都是我的好朋友。', 'Tāmen dōu shì wǒ de hǎo péngyou.', 'They are all my good friends.', 'Ce sont tous mes bons amis.'],
+  ['自己', 'zì jǐ', [4,3], 'oneself / self', 'soi-même', 11, '我自己做饭。', 'Wǒ zìjǐ zuòfàn.', 'I cook by myself.', 'Je cuisine moi-même.'],
+  ['姓', 'xìng', [4], 'surname / to be surnamed', 'nom de famille', 11, '我姓王，叫王明。', 'Wǒ xìng Wáng, jiào Wáng Míng.', 'My surname is Wang, my name is Wang Ming.', 'Mon nom de famille est Wang, je m’appelle Wang Ming.'],
+  ['服务员', 'fú wù yuán', [2,4,2], 'waiter / attendant', 'serveur / employé', 11, '服务员，请给我一杯水。', 'Fúwùyuán, qǐng gěi wǒ yì bēi shuǐ.', 'Waiter, please give me a glass of water.', 'Serveur, un verre d’eau s’il vous plaît.'],
+
+  // Theme 12: Grands Nombres, Mesures & Temps (166-180)
+  ['两', 'liǎng', [3], 'two (before measure word)', 'deux (quantité)', 12, '我买了两个苹果。', 'Wǒ mǎi le liǎng gè píngguǒ.', 'I bought two apples.', 'J’ai acheté deux pommes.'],
+  ['百', 'bǎi', [3], 'hundred', 'cent', 12, '这件衣服两百块钱。', 'Zhè jiàn yīfu liǎng bǎi kuài qián.', 'This piece of clothing is 200 yuan.', 'Ce vêtement coûte deux cents yuans.'],
+  ['千', 'qiān', [1], 'thousand', 'mille', 12, '这台电脑三千块钱。', 'Zhè tái diànnǎo sān qiān kuài qián.', 'This computer costs 3,000 yuan.', 'Cet ordinateur coûte trois mille yuans.'],
+  ['第一', 'dì yī', [4,1], 'first', 'premier', 12, '今天是我第一天上班。', 'Jīntiān shì wǒ dì yī tiān shàngbān.', 'Today is my first day at work.', 'Aujourd’hui est mon premier jour de travail.'],
+  ['件', 'jiàn', [4], 'measure word (clothes/matters)', 'classificateur (vêtements/affaires)', 12, '我喜欢这件衣服。', 'Wǒ xǐhuan zhè jiàn yīfu.', 'I like this piece of clothing.', 'J’aime ce vêtement.'],
+  ['次', 'cì', [4], 'time / occurrence', 'fois', 12, '我去过两次中国。', 'Wǒ qù guo liǎng cì Zhōngguó.', 'I have been to China twice.', 'Je suis allé deux fois en Chine.'],
+  ['半', 'bàn', [4], 'half', 'demi / moitié', 12, '现在八点半了。', 'Xiànzài bā diǎn bàn le.', 'It is 8:30 now.', 'Il est huit heures et demie maintenant.'],
+  ['小时', 'xiǎo shí', [3,2], 'hour', 'heure (durée)', 12, '我每天学习一个小时。', 'Wǒ měitiān xuéxí yí gè xiǎoshí.', 'I study for one hour every day.', 'J’étudie une heure chaque jour.'],
+  ['早上', 'zǎo shang', [3,5], 'early morning', 'matin (tôt)', 12, '我早上七点起床。', 'Wǒ zǎoshang qī diǎn qǐchuáng.', 'I get up at seven in the morning.', 'Je me lève à sept heures du matin.'],
+  ['晚上', 'wǎn shang', [3,5], 'evening / night', 'soir / nuit', 12, '晚上我们一起看电影。', 'Wǎnshang wǒmen yìqǐ kàn diànyǐng.', 'We watch a movie together in the evening.', 'Le soir nous regardons un film ensemble.'],
+  ['去年', 'qù nián', [4,2], 'last year', 'l’année dernière', 12, '我去年去过北京。', 'Wǒ qùnián qù guo Běijīng.', 'I went to Beijing last year.', 'Je suis allé à Pékin l’année dernière.'],
+  ['今年', 'jīn nián', [1,2], 'this year', 'cette année', 12, '她今年二十岁。', 'Tā jīnnián èrshí suì.', 'She is twenty years old this year.', 'Elle a vingt ans cette année.'],
+  ['明年', 'míng nián', [2,2], 'next year', 'l’année prochaine', 12, '我明年想学习汉语。', 'Wǒ míngnián xiǎng xuéxí Hànyǔ.', 'I want to study Chinese next year.', 'Je veux étudier le chinois l’année prochaine.'],
+  ['号', 'hào', [4], 'date / number', 'date (du mois) / numéro', 12, '今天是十月五号。', 'Jīntiān shì shí yuè wǔ hào.', 'Today is October 5th.', 'Aujourd’hui c’est le 5 octobre.'],
+  ['生日', 'shēng rì', [1,4], 'birthday', 'anniversaire', 12, '祝你生日快乐！', 'Zhù nǐ shēngrì kuàilè!', 'Happy birthday to you!', 'Joyeux anniversaire !'],
+
+  // Theme 13: Ville, Voyage & Direction (181-195)
+  ['机场', 'jī chǎng', [1,3], 'airport', 'aéroport', 13, '我去机场接朋友。', 'Wǒ qù jīchǎng jiē péngyou.', 'I go to the airport to pick up a friend.', 'Je vais à l’aéroport chercher un ami.'],
+  ['公司', 'gōng sī', [1,1], 'company / office', 'entreprise / société', 13, '他在一家大公司工作。', 'Tā zài yì jiā dà gōngsī gōngzuò.', 'He works in a big company.', 'Il travaille dans une grande entreprise.'],
+  ['房间', 'fáng jiān', [2,1], 'room', 'chambre / pièce', 13, '这个房间很干净。', 'Zhège fángjiān hěn gānjìng.', 'This room is very clean.', 'Cette chambre est très propre.'],
+  ['教室', 'jiào shì', [4,4], 'classroom', 'salle de classe', 13, '学生们都在教室里。', 'Xuéshengmen dōu zài jiàoshì lǐ.', 'The students are all in the classroom.', 'Les étudiants sont tous dans la salle de classe.'],
+  ['公共汽车', 'gōng gòng qì chē', [1,4,4,1], 'bus', 'bus / autobus', 13, '我每天坐公共汽车上班。', 'Wǒ měitiān zuò gōnggòng qìchē shàngbān.', 'I take the bus to work every day.', 'Je prends le bus pour aller travailler chaque jour.'],
+  ['自行车', 'zì xíng chē', [4,2,1], 'bicycle / bike', 'vélo / bicyclette', 13, '我骑自行车去学校。', 'Wǒ qí zìxíngchē qù xuéxiào.', 'I ride a bike to school.', 'Je vais à l’école à vélo.'],
+  ['船', 'chuán', [2], 'boat / ship', 'bateau / navire', 13, '我们坐船去旅游。', 'Wǒmen zuò chuán qù lǚyóu.', 'We travel by boat.', 'Nous voyageons en bateau.'],
+  ['路', 'lù', [4], 'road / way / path', 'route / chemin / rue', 13, '去火车站的路很近。', 'Qù huǒchēzhàn de lù hěn jìn.', 'The road to the train station is very close.', 'Le chemin vers la gare est très proche.'],
+  ['旅游', 'lǚ yóu', [3,2], 'to travel / trip', 'voyager / tourisme', 13, '我喜欢去中国旅游。', 'Wǒ xǐhuan qù Zhōngguó lǚyóu.', 'I like traveling to China.', 'J’aime voyager en Chine.'],
+  ['左边', 'zuǒ biān', [3,1], 'left side', 'gauche / à gauche', 13, '商店在学校左边。', 'Shāngdiàn zài xuéxiào zuǒbiān.', 'The shop is on the left of the school.', 'Le magasin est à gauche de l’école.'],
+  ['右边', 'yòu biān', [4,1], 'right side', 'droite / à droite', 13, '医院在饭店右边。', 'Yīyuàn zài fàndiàn yòubiān.', 'The hospital is on the right of the restaurant.', 'L’hôpital est à droite du restaurant.'],
+  ['旁边', 'páng biān', [2,1], 'beside / next to', 'à côté de', 13, '猫在椅子旁边。', 'Māo zài yǐzi pángbiān.', 'The cat is next to the chair.', 'Le chat est à côté de la chaise.'],
+  ['外', 'wài', [4], 'outside / exterior', 'dehors / extérieur', 13, '外面在下雪。', 'Wàimiàn zài xiàxuě.', 'It is snowing outside.', 'Il neige dehors.'],
+  ['远', 'yuǎn', [3], 'far / distant', 'loin / éloigné', 13, '机场离我家很远。', 'Jīchǎng lí wǒ jiā hěn yuǎn.', 'The airport is far from my home.', 'L’aéroport est très loin de chez moi.'],
+  ['近', 'jìn', [4], 'near / close', 'proche / près', 13, '学校离这里很近。', 'Xuéxiào lí zhèlǐ hěn jìn.', 'The school is very close to here.', 'L’école est tout près d’ici.'],
+
+  // Theme 14: Gastronomie & Boissons (196-210)
+  ['牛奶', 'niú nǎi', [2,3], 'milk', 'lait', 14, '我早上喝一杯牛奶。', 'Wǒ zǎoshang hē yì bēi niúnǎi.', 'I drink a glass of milk in the morning.', 'Je bois un verre de lait le matin.'],
+  ['咖啡', 'kā fēi', [1,1], 'coffee', 'café', 14, '你喜欢喝茶还是咖啡？', 'Nǐ xǐhuan hē chá háishi kāfēi?', 'Do you prefer tea or coffee?', 'Préfères-tu le thé ou le café ?'],
+  ['鸡蛋', 'jī dàn', [1,4], 'egg', 'œuf', 14, '我早餐吃一个鸡蛋。', 'Wǒ zǎocān chī yí gè jīdàn.', 'I eat an egg for breakfast.', 'Je mange un œuf au petit-déjeuner.'],
+  ['面条', 'miàn tiáo', [4,2], 'noodles', 'nouilles', 14, '这碗面条很好吃。', 'Zhè wǎn miàntiáo hěn hǎochī.', 'This bowl of noodles is delicious.', 'Ce bol de nouilles est délicieux.'],
+  ['西瓜', 'xī guā', [1,1], 'watermelon', 'pastèque', 14, '夏天我爱吃西瓜。', 'Xiàtiān wǒ ài chī xīguā.', 'In summer I love eating watermelon.', 'En été j’adore manger de la pastèque.'],
+  ['鱼', 'yú', [2], 'fish', 'poisson', 14, '爸爸做鱼做得很好吃。', 'Bàba zuò yú zuò de hěn hǎochī.', 'Dad cooks fish very well.', 'Papa cuisine très bien le poisson.'],
+  ['羊肉', 'yáng ròu', [2,4], 'mutton / lamb', 'mouton / agneau', 14, '这家饭店的羊肉很有名。', 'Zhè jiā fàndiàn de yángròu hěn yǒumíng.', 'This restaurant’s lamb is famous.', 'L’agneau de ce restaurant est célèbre.'],
+  ['药', 'yào', [4], 'medicine / drug', 'médicament', 14, '生病了要多喝水吃药。', 'Shēngbìng le yào duō hē shuǐ chīyào.', 'When sick, drink water and take medicine.', 'Quand on est malade, il faut boire de l’eau et prendre ses médicaments.'],
+  ['好吃', 'hǎo chī', [3,1], 'delicious / tasty', 'délicieux / bon', 14, '妈妈做的菜真好吃！', 'Māma zuò de cài zhēn hǎochī!', 'Mom’s cooking is really delicious!', 'Les plats de maman sont vraiment délicieux !'],
+  ['甜', 'tián', [2], 'sweet', 'sucré / doux', 14, '这个西瓜非常甜。', 'Zhège xīguā fēicháng tián.', 'This watermelon is extremely sweet.', 'Cette pastèque est extrêmement sucrée.'],
+  ['渴', 'kě', [3], 'thirsty', 'avoir soif', 14, '我有点儿渴，想喝水。', 'Wǒ yǒudiǎnr kě, xiǎng hē shuǐ.', 'I am a bit thirsty and want water.', 'J’ai un peu soif, je veux boire de l’eau.'],
+  ['饿', 'è', [4], 'hungry', 'avoir faim', 14, '你饿了吗？我们去吃饭吧。', 'Nǐ è le ma? Wǒmen qù chīfàn ba.', 'Are you hungry? Let’s go eat.', 'As-tu faim ? Allons manger.'],
+  ['做饭', 'zuò fàn', [4,4], 'to cook', 'cuisiner / faire à manger', 14, '我每天晚上回家做饭。', 'Wǒ měitiān wǎnshang huí jiā zuòfàn.', 'I go home to cook every evening.', 'Je rentre cuisiner tous les soirs.'],
+  ['早餐', 'zǎo cān', [3,1], 'breakfast', 'petit-déjeuner', 14, '你今天吃早餐了吗？', 'Nǐ jīntiān chī zǎocān le ma?', 'Did you eat breakfast today?', 'As-tu pris ton petit-déjeuner aujourd’hui ?'],
+  ['晚饭', 'wǎn fàn', [3,4], 'dinner / supper', 'dîner', 14, '我们七点吃晚饭。', 'Wǒmen qī diǎn chī wǎnfàn.', 'We have dinner at seven.', 'Nous dînons à sept heures.'],
+
+  // Theme 15: Corps, Santé & Sport (211-225)
+  ['身体', 'shēn tǐ', [1,3], 'body / health', 'corps / santé', 15, '祝你身体健康！', 'Zhù nǐ shēntǐ jiànkāng!', 'Wishing you good health!', 'Je te souhaite une bonne santé !'],
+  ['眼睛', 'yǎn jing', [3,5], 'eye', 'œil / yeux', 15, '她的眼睛很大很漂亮。', 'Tā de yǎnjing hěn dà hěn piàoliang.', 'Her eyes are big and pretty.', 'Ses yeux sont grands et très jolis.'],
+  ['生病', 'shēng bìng', [1,4], 'to fall sick', 'tomber malade', 15, '他生病了，今天不去学校。', 'Tā shēngbìng le, jīntiān bú qù xuéxiào.', 'He is sick and won’t go to school today.', 'Il est malade, il ne va pas à l’école aujourd’hui.'],
+  ['休息', 'xiū xi', [1,5], 'to rest / take a break', 'se reposer', 15, '你太累了，休息一下吧。', 'Nǐ tài lèi le, xiūxi yíxià ba.', 'You are too tired, take a rest.', 'Tu es trop fatigué, repose-toi un peu.'],
+  ['运动', 'yùn dòng', [4,4], 'sport / exercise', 'sport / exercice', 15, '我每天早上都做运动。', 'Wǒ měitiān zǎoshang dōu zuò yùndòng.', 'I exercise every morning.', 'Je fais du sport tous les matins.'],
+  ['跑步', 'pǎo bù', [3,4], 'to run / jog', 'courir / jogging', 15, '爸爸喜欢在公园跑步。', 'Bàba xǐhuan zài gōngyuán pǎobù.', 'Dad likes jogging in the park.', 'Papa aime courir au parc.'],
+  ['游泳', 'yóu yǒng', [2,3], 'to swim', 'nager / natation', 15, '夏天我喜欢去游泳。', 'Xiàtiān wǒ xǐhuan qù yóuyǒng.', 'I like going swimming in summer.', 'En été j’aime aller nager.'],
+  ['踢足球', 'tī zú qiú', [1,2,2], 'to play football', 'jouer au football', 15, '星期天我们一起踢足球。', 'Xīngqītiān wǒmen yìqǐ tī zúqiú.', 'On Sunday we play football together.', 'Dimanche nous jouons au football ensemble.'],
+  ['打篮球', 'dǎ lán qiú', [3,2,2], 'to play basketball', 'jouer au basket', 15, '哥哥打篮球打得很好。', 'Gēge dǎ lánqiú dǎ de hěn hǎo.', 'My older brother plays basketball very well.', 'Mon grand frère joue très bien au basket.'],
+  ['跳舞', 'tiào wǔ', [4,3], 'to dance', 'danser', 15, '妹妹很喜欢唱歌跳舞。', 'Mèimei hěn xǐhuan chànggē tiàowǔ.', 'My younger sister loves singing and dancing.', 'Ma petite sœur adore chanter et danser.'],
+  ['唱歌', 'chàng gē', [4,1], 'to sing', 'chanter', 15, '她唱歌非常好听。', 'Tā chànggē fēicháng hǎotīng.', 'She sings beautifully.', 'Elle chante merveilleusement bien.'],
+  ['累', 'lèi', [4], 'tired', 'fatigué', 15, '今天工作了一天，我很累。', 'Jīntiān gōngzuò le yì tiān, wǒ hěn lèi.', 'I worked all day today, I am tired.', 'J’ai travaillé toute la journée, je suis fatigué.'],
+  ['忙', 'máng', [2], 'busy', 'occupé', 15, '你最近工作忙吗？', 'Nǐ zuìjìn gōngzuò máng ma?', 'Are you busy with work lately?', 'Es-tu occupé au travail en ce moment ?'],
+  ['快乐', 'kuài lè', [4,4], 'happy / joyful', 'joyeux / heureux', 15, '祝你新年快乐！', 'Zhù nǐ xīnnián kuàilè!', 'Happy New Year to you!', 'Bonne année !'],
+  ['笑', 'xiào', [4], 'to smile / laugh', 'sourire / rire', 15, '他总是高兴地笑着。', 'Tā zǒngshì gāoxìng de xiào zhe.', 'He is always smiling happily.', 'Il sourit toujours joyeusement.'],
+
+  // Theme 16: Verbes Essentiels du Quotidien (226-240)
+  ['给', 'gěi', [3], 'to give / for', 'donner / pour', 16, '我给你买了一本书。', 'Wǒ gěi nǐ mǎi le yì běn shū.', 'I bought a book for you.', 'Je t’ai acheté un livre.'],
+  ['找', 'zhǎo', [3], 'to look for / find', 'chercher / trouver', 16, '你在找什么东西？', 'Nǐ zài zhǎo shénme dōngxi?', 'What are you looking for?', 'Qu’es-tu en train de chercher ?'],
+  ['等', 'děng', [3], 'to wait', 'attendre', 16, '请等我五分钟。', 'Qǐng děng wǒ wǔ fēnzhōng.', 'Please wait five minutes for me.', 'Attends-moi cinq minutes s’il te plaît.'],
+  ['帮', 'bāng', [1], 'to help / assist', 'aider', 16, '你能帮我一下吗？', 'Nǐ néng bāng wǒ yíxià ma?', 'Can you help me a little?', 'Peux-tu m’aider un peu ?'],
+  ['走', 'zǒu', [3], 'to walk / to leave', 'marcher / partir', 16, '时间不早了，我们走吧。', 'Shíjiān bù zǎo le, wǒmen zǒu ba.', 'It is getting late, let’s go.', 'Il se fait tard, allons-y.'],
+  ['进', 'jìn', [4], 'to enter / come in', 'entrer', 16, '请进，请坐！', 'Qǐng jìn, qǐng zuò!', 'Please come in and have a seat!', 'Entrez et asseyez-vous je vous prie !'],
+  ['出', 'chū', [1], 'to go out / exit', 'sortir', 16, '他已经出去了。', 'Tā yǐjīng chūqù le.', 'He has already gone out.', 'Il est déjà sorti.'],
+  ['到', 'dào', [4], 'to arrive / reach', 'arriver', 16, '火车九点到北京。', 'Huǒchē jiǔ diǎn dào Běijīng.', 'The train arrives in Beijing at nine.', 'Le train arrive à Pékin à neuf heures.'],
+  ['穿', 'chuān', [1], 'to wear / put on', 'porter (un vêtement)', 16, '今天很冷，多穿点儿衣服。', 'Jīntiān hěn lěng, duō chuān diǎnr yīfu.', 'It is cold today, wear more clothes.', 'Il fait froid aujourd’hui, couvre-toi bien.'],
+  ['洗', 'xǐ', [3], 'to wash', 'laver', 16, '吃饭前要洗手。', 'Chīfàn qián yào xǐshǒu.', 'Wash your hands before eating.', 'Il faut se laver les mains avant de manger.'],
+  ['卖', 'mài', [4], 'to sell', 'vendre', 16, '这个商店卖水果。', 'Zhège shāngdiàn mài shuǐguǒ.', 'This shop sells fruit.', 'Ce magasin vend des fruits.'],
+  ['玩', 'wán', [2], 'to play / have fun', 'jouer / s’amuser', 16, '周末我们去北京玩。', 'Zhōumò wǒmen qù Běijīng wán.', 'This weekend we go have fun in Beijing.', 'Ce week-end nous allons nous amuser à Pékin.'],
+  ['准备', 'zhǔn bèi', [3,4], 'to prepare / plan', 'préparer / prévoir', 16, '我准备明年去中国。', 'Wǒ zhǔnbèi míngnián qù Zhōngguó.', 'I plan to go to China next year.', 'Je prévois d’aller en Chine l’année prochaine.'],
+  ['开始', 'kāi shǐ', [1,3], 'to begin / start', 'commencer', 16, '电影八点开始。', 'Diànyǐng bā diǎn kāishǐ.', 'The movie starts at eight.', 'Le film commence à huit heures.'],
+  ['完', 'wán', [2], 'to finish / end', 'finir / terminer', 16, '这本书我看完了。', 'Zhè běn shū wǒ kàn wán le.', 'I finished reading this book.', 'J’ai fini de lire ce livre.'],
+
+  // Theme 17: Études, Communication & Pensée (241-255)
+  ['问', 'wèn', [4], 'to ask', 'demander / poser une question', 17, '我想问老师一个问题。', 'Wǒ xiǎng wèn lǎoshī yí gè wèntí.', 'I want to ask the teacher a question.', 'Je veux poser une question au professeur.'],
+  ['回答', 'huí dá', [2,2], 'to answer / reply', 'répondre', 17, '请回答我的问题。', 'Qǐng huídá wǒ de wèntí.', 'Please answer my question.', 'Réponds à ma question s’il te plaît.'],
+  ['告诉', 'gào su', [4,5], 'to tell / inform', 'dire / informer', 17, '请告诉我你的电话号码。', 'Qǐng gàosu wǒ nǐ de diànhuà hàomǎ.', 'Please tell me your phone number.', 'Donne-moi ton numéro de téléphone s’il te plaît.'],
+  ['知道', 'zhī dào', [1,4], 'to know (a fact)', 'savoir', 17, '我知道火车站在哪儿。', 'Wǒ zhīdào huǒchēzhàn zài nǎr.', 'I know where the train station is.', 'Je sais où se trouve la gare.'],
+  ['懂', 'dǒng', [3], 'to understand', 'comprendre', 17, '你听懂了吗？', 'Nǐ tīng dǒng le ma?', 'Did you understand?', 'As-tu compris ?'],
+  ['觉得', 'jué de', [2,5], 'to think / to feel', 'trouver / penser que', 17, '我觉得汉语很有意思。', 'Wǒ juéde Hànyǔ hěn yǒuyìsi.', 'I think Chinese is very interesting.', 'Je trouve que le chinois est très intéressant.'],
+  ['希望', 'xī wàng', [1,4], 'to hope / wish', 'espérer / souhaiter', 17, '我希望明天天气好。', 'Wǒ xīwàng míngtiān tiānqì hǎo.', 'I hope the weather is nice tomorrow.', 'J’espère qu’il fera beau demain.'],
+  ['介绍', 'jiè shào', [4,4], 'to introduce', 'présenter', 17, '请介绍一下你自己。', 'Qǐng jièshào yíxià nǐ zìjǐ.', 'Please introduce yourself.', 'Présente-toi s’il te plaît.'],
+  ['考试', 'kǎo shì', [3,4], 'exam / test', 'examen / test', 17, '明天我有汉语考试。', 'Míngtiān wǒ yǒu Hànyǔ kǎoshì.', 'I have a Chinese exam tomorrow.', 'Demain j’ai un examen de chinois.'],
+  ['问题', 'wèn tí', [4,2], 'question / problem', 'question / problème', 17, '没问题，我可以帮你。', 'Méi wèntí, wǒ kěyǐ bāng nǐ.', 'No problem, I can help you.', 'Pas de problème, je peux t’aider.'],
+  ['意思', 'yì si', [4,5], 'meaning / idea', 'sens / signification', 17, '这个词是什么意思？', 'Zhège cí shì shénme yìsi?', 'What does this word mean?', 'Que signifie ce mot ?'],
+  ['课', 'kè', [4], 'lesson / class', 'cours / leçon', 17, '上午我有两节汉语课。', 'Shàngwǔ wǒ yǒu liǎng jié Hànyǔ kè.', 'I have two Chinese classes this morning.', 'Ce matin j’ai deux cours de chinois.'],
+  ['汉字', 'hàn zì', [4,4], 'Chinese character', 'caractère chinois', 17, '我现在会写三百个汉字。', 'Wǒ xiànzài huì xiě sānbǎi gè Hànzì.', 'I can now write 300 Chinese characters.', 'Je sais maintenant écrire 300 caractères chinois.'],
+  ['报纸', 'bào zhǐ', [4,3], 'newspaper', 'journal', 17, '爷爷每天早上看报纸。', 'Yéye měitiān zǎoshang kàn bàozhǐ.', 'Grandpa reads the newspaper every morning.', 'Papi lit le journal tous les matins.'],
+  ['手机', 'shǒu jī', [3,1], 'mobile phone', 'téléphone portable', 17, '我的手机在桌子上。', 'Wǒ de shǒujī zài zhuōzi shàng.', 'My mobile phone is on the table.', 'Mon téléphone portable est sur la table.'],
+
+  // Theme 18: Couleurs, Objets & Nature (256-270)
+  ['红', 'hóng', [2], 'red', 'rouge', 18, '我喜欢红色的衣服。', 'Wǒ xǐhuan hóngsè de yīfu.', 'I like red clothes.', 'J’aime les vêtements rouges.'],
+  ['白', 'bái', [2], 'white', 'blanc', 18, '那只小白猫很可爱。', 'Nà zhī xiǎo báimāo hěn kě’ài.', 'That little white cat is cute.', 'Ce petit chat blanc est mignon.'],
+  ['黑', 'hēi', [1], 'black / dark', 'noir / sombre', 18, '他买了一辆黑车。', 'Tā mǎi le yí liàng hēi chē.', 'He bought a black car.', 'Il a acheté une voiture noire.'],
+  ['颜色', 'yán sè', [2,4], 'color', 'couleur', 18, '你最喜欢什么颜色？', 'Nǐ zuì xǐhuan shénme yánsè?', 'What color do you like best?', 'Quelle couleur préfères-tu ?'],
+  ['门', 'mén', [2], 'door / gate', 'porte', 18, '请帮我开一下门。', 'Qǐng bāng wǒ kāi yíxià mén.', 'Please help me open the door.', 'Ouvre-moi la porte s’il te plaît.'],
+  ['铅笔', 'qiān bǐ', [1,3], 'pencil', 'crayon', 18, '桌子上有一支铅笔。', 'Zhuōzi shàng yǒu yì zhī qiānbǐ.', 'There is a pencil on the desk.', 'Il y a un crayon sur le bureau.'],
+  ['手表', 'shǒu biǎo', [3,3], 'wristwatch', 'montre', 18, '这块手表很漂亮。', 'Zhè kuài shǒubiǎo hěn piàoliang.', 'This watch is very pretty.', 'Cette montre est très jolie.'],
+  ['票', 'piào', [4], 'ticket', 'billet / ticket', 18, '我买了两张电影票。', 'Wǒ mǎi le liǎng zhāng diànyǐngpiào.', 'I bought two movie tickets.', 'J’ai acheté deux places de cinéma.'],
+  ['晴', 'qíng', [2], 'sunny / clear', 'ensoleillé / clair', 18, '明天是晴天。', 'Míngtiān shì qíngtiān.', 'Tomorrow will be a sunny day.', 'Demain il fera grand soleil.'],
+  ['阴', 'yīn', [1], 'cloudy / overcast', 'nuageux / couvert', 18, '今天是阴天，有点儿冷。', 'Jīntiān shì yīntiān, yǒudiǎnr lěng.', 'Today is overcast and a bit cold.', 'Le ciel est couvert aujourd’hui, il fait un peu froid.'],
+  ['雪', 'xuě', [3], 'snow', 'neige', 18, '北京冬天下很大的雪。', 'Běijīng dōngtiān xià hěn dà de xuě.', 'It snows heavily in Beijing in winter.', 'Il neige beaucoup à Pékin en hiver.'],
+  ['风', 'fēng', [1], 'wind', 'vent', 18, '今天的风很大。', 'Jīntiān de fēng hěn dà.', 'The wind is very strong today.', 'Il y a beaucoup de vent aujourd’hui.'],
+  ['花', 'huā', [1], 'flower', 'fleur', 18, '这些花非常漂亮。', 'Zhèxiē huā fēicháng piàoliang.', 'These flowers are extremely pretty.', 'Ces fleurs sont magnifiques.'],
+  ['树', 'shù', [4], 'tree', 'arbre', 18, '学校前面有很多大树。', 'Xuéxiào qiánmiàn yǒu hěn duō dà shù.', 'There are many big trees in front of the school.', 'Il y a beaucoup de grands arbres devant l’école.'],
+  ['季节', 'jì jié', [4,2], 'season', 'saison', 18, '一年有四个季节。', 'Yì nián yǒu sì gè jìjié.', 'A year has four seasons.', 'Une année compte quatre saisons.'],
+
+  // Theme 19: Adjectifs & Nuances (271-285)
+  ['高', 'gāo', [1], 'tall / high', 'grand (taille) / haut', 19, '哥哥比我高。', 'Gēge bǐ wǒ gāo.', 'My older brother is taller than me.', 'Mon grand frère est plus grand que moi.'],
+  ['长', 'cháng', [2], 'long', 'long', 19, '她的头发很长。', 'Tā de tóufa hěn cháng.', 'Her hair is very long.', 'Ses cheveux sont très longs.'],
+  ['新', 'xīn', [1], 'new', 'nouveau / neuf', 19, '我买了一台新电脑。', 'Wǒ mǎi le yì tái xīn diànnǎo.', 'I bought a new computer.', 'J’ai acheté un nouvel ordinateur.'],
+  ['旧', 'jiù', [4], 'old / used (objects)', 'vieux / ancien (objets)', 19, '这本书很旧了。', 'Zhè běn shū hěn jiù le.', 'This book is very old.', 'Ce livre est très vieux.'],
+  ['快', 'kuài', [4], 'fast / quick / soon', 'rapide / vite', 19, '坐飞机去北京很快。', 'Zuò fēijī qù Běijīng hěn kuài.', 'Flying to Beijing is very fast.', 'Aller à Pékin en avion est très rapide.'],
+  ['慢', 'màn', [4], 'slow', 'lent', 19, '请您说慢一点儿。', 'Qǐng nín shuō màn yìdiǎnr.', 'Please speak a little slower.', 'Parlez un peu plus lentement s’il vous plaît.'],
+  ['贵', 'guì', [4], 'expensive', 'cher / coûteux', 19, '这个杯子不贵。', 'Zhège bēizi bú guì.', 'This cup is not expensive.', 'Cette tasse n’est pas chère.'],
+  ['便宜', 'pián yi', [2,5], 'cheap / inexpensive', 'bon marché / pas cher', 19, '这里的水果很便宜。', 'Zhèlǐ de shuǐguǒ hěn piányi.', 'The fruit here is very cheap.', 'Les fruits ici sont très bon marché.'],
+  ['早', 'zǎo', [3], 'early', 'tôt', 19, '他每天来得很早。', 'Tā měitiān lái de hěn zǎo.', 'He arrives very early every day.', 'Il arrive très tôt chaque jour.'],
+  ['晚', 'wǎn', [3], 'late', 'tard', 19, '对不起，我来晚了。', 'Duìbuqǐ, wǒ lái wǎn le.', 'Sorry, I arrived late.', 'Désolé, je suis arrivé en retard.'],
+  ['对', 'duì', [4], 'right / correct', 'juste / correct', 19, '你的回答完全对。', 'Nǐ de huídá wánquán duì.', 'Your answer is completely right.', 'Ta réponse est tout à fait juste.'],
+  ['错', 'cuò', [4], 'wrong / mistake', 'faux / erreur', 19, '不好意思，我写错了。', 'Bù hǎoyìsi, wǒ xiě cuò le.', 'Sorry, I wrote it wrong.', 'Pardon, j’ai fait une erreur en écrivant.'],
+  ['难', 'nán', [2], 'difficult / hard', 'difficile', 19, '我觉得写汉字有点儿难。', 'Wǒ juéde xiě Hànzì yǒudiǎnr nán.', 'I think writing characters is a bit hard.', 'Je trouve qu’écrire les caractères est un peu difficile.'],
+  ['容易', 'róng yì', [2,4], 'easy', 'facile', 19, '这个问题很容易回答。', 'Zhège wèntí hěn róngyì huídá.', 'This question is very easy to answer.', 'Cette question est très facile à répondre.'],
+  ['非常', 'fēi cháng', [1,2], 'very / extremely', 'très / extrêmement', 19, '我非常喜欢中国菜。', 'Wǒ fēicháng xǐhuan Zhōngguó cài.', 'I like Chinese food very much.', 'J’aime énormément la cuisine chinoise.'],
+
+  // Theme 20: Particules & Connecteurs (286-300)
+  ['吗', 'ma', [5], 'question particle', 'particule interrogative', 20, '你是学生吗？', 'Nǐ shì xuésheng ma?', 'Are you a student?', 'Es-tu étudiant ?'],
+  ['呢', 'ne', [5], 'particle (and you?)', 'particule (et toi ?)', 20, '我很好，你呢？', 'Wǒ hěn hǎo, nǐ ne?', 'I am well, and you?', 'Je vais très bien, et toi ?'],
+  ['吧', 'ba', [5], 'suggestion particle', 'particule de suggestion', 20, '我们一起去吃饭吧！', 'Wǒmen yìqǐ qù chīfàn ba!', 'Let’s go eat together!', 'Allons manger ensemble !'],
+  ['了', 'le', [5], 'completed action particle', 'particule d’action accomplie', 20, '我买了一本书。', 'Wǒ mǎi le yì běn shū.', 'I bought a book.', 'J’ai acheté un livre.'],
+  ['过', 'guò', [4], 'past experience particle', 'particule d’expérience passée', 20, '我去过北京。', 'Wǒ qù guo Běijīng.', 'I have been to Beijing.', 'Je suis déjà allé à Pékin.'],
+  ['着', 'zhe', [5], 'continuous state particle', 'particule d’état continu', 20, '门开着呢。', 'Mén kāi zhe ne.', 'The door is open.', 'La porte est ouverte.'],
+  ['也', 'yě', [3], 'also / too', 'aussi / également', 20, '我也喜欢学习汉语。', 'Wǒ yě xǐhuan xuéxí Hànyǔ.', 'I also like studying Chinese.', 'Moi aussi j’aime étudier le chinois.'],
+  ['还', 'hái', [2], 'still / also / in addition', 'encore / de plus', 20, '我还想买一点儿水果。', 'Wǒ hái xiǎng mǎi yìdiǎnr shuǐguǒ.', 'I also want to buy some fruit.', 'Je veux encore acheter un peu de fruits.'],
+  ['就', 'jiù', [4], 'then / right away / just', 'alors / tout de suite', 20, '我吃完饭就去学校。', 'Wǒ chī wán fàn jiù qù xuéxiào.', 'I will go to school right after eating.', 'J’irai à l’école juste après avoir mangé.'],
+  ['已经', 'yǐ jīng', [3,1], 'already', 'déjà', 20, '现在已经十点了。', 'Xiànzài yǐjīng shí diǎn le.', 'It is already ten o’clock now.', 'Il est déjà dix heures maintenant.'],
+  ['因为', 'yīn wèi', [1,4], 'because', 'parce que', 20, '因为下雨了，我没出去。', 'Yīnwèi xiàyǔ le, wǒ méi chūqù.', 'Because it rained, I didn’t go out.', 'Parce qu’il a plu, je ne suis pas sorti.'],
+  ['所以', 'suǒ yǐ', [3,3], 'so / therefore', 'donc / c’est pourquoi', 20, '今天很冷，所以我多穿了衣服。', 'Jīntiān hěn lěng, suǒyǐ wǒ duō chuān le yīfu.', 'It is cold today, so I wore more clothes.', 'Il fait froid aujourd’hui, donc j’ai mis plus de vêtements.'],
+  ['但是', 'dàn shì', [4,4], 'but / however', 'mais / cependant', 20, '汉语有点儿难，但是很有意思。', 'Hànyǔ yǒudiǎnr nán, dànshì hěn yǒuyìsi.', 'Chinese is a bit hard, but very interesting.', 'Le chinois est un peu difficile, mais très intéressant.'],
+  ['为什么', 'wèi shén me', [4,2,5], 'why', 'pourquoi', 20, '你为什么学习汉语？', 'Nǐ wèishénme xuéxí Hànyǔ?', 'Why do you study Chinese?', 'Pourquoi étudies-tu le chinois ?'],
+  ['一起', 'yì qǐ', [4,3], 'together', 'ensemble', 20, '我们一起去旅游吧。', 'Wǒmen yìqǐ qù lǚyóu ba.', 'Let’s travel together.', 'Partons en voyage ensemble.']
+];
+
+const VOCAB = RAW_WORDS.map((w, i) => ({
+  id: i + 1,
+  hanzi: w[0],
+  pinyin: w[1],
+  pinyinPlain: w[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
+  tones: w[2],
+  en: w[3],
+  fr: w[4],
+  themeId: w[5],
+  example: { hanzi: w[6], pinyin: w[7], en: w[8], fr: w[9] }
+}));
+
+// 40 progressive complete sentences (4 per theme)
+const SENTENCES = [
+  // Theme 1
+  { themeId: 1, hanzi: '你好，我是学生。', words: ['你好', '，', '我', '是', '学生'], pinyin: 'Nǐ hǎo, wǒ shì xuésheng.', en: 'Hello, I am a student.', fr: 'Bonjour, je suis étudiant.' },
+  { themeId: 1, hanzi: '谢谢你！不客气。', words: ['谢谢', '你', '！', '不客气'], pinyin: 'Xièxie nǐ! Bú kèqi.', en: 'Thank you! You’re welcome.', fr: 'Merci ! De rien.' },
+  { themeId: 1, hanzi: '对不起，没关系。', words: ['对不起', '，', '没关系'], pinyin: 'Duìbuqǐ, méi guānxi.', en: 'Sorry. It doesn’t matter.', fr: 'Désolé. Ce n’est pas grave.' },
+  { themeId: 1, hanzi: '她不是老师。', words: ['她', '不是', '老师'], pinyin: 'Tā bú shì lǎoshī.', en: 'She is not a teacher.', fr: 'Elle n’est pas professeure.' },
+  // Theme 2
+  { themeId: 2, hanzi: '我有一个苹果。', words: ['我', '有', '一个', '苹果'], pinyin: 'Wǒ yǒu yí gè píngguǒ.', en: 'I have one apple.', fr: 'J’ai une pomme.' },
+  { themeId: 2, hanzi: '你今年几岁？', words: ['你', '今年', '几', '岁', '？'], pinyin: 'Nǐ jīnnián jǐ suì?', en: 'How old are you this year?', fr: 'Quel âge as-tu cette année ?' },
+  { themeId: 2, hanzi: '我有三本书。', words: ['我', '有', '三', '本', '书'], pinyin: 'Wǒ yǒu sān běn shū.', en: 'I have three books.', fr: 'J’ai trois livres.' },
+  { themeId: 2, hanzi: '这些苹果十块钱。', words: ['这些', '苹果', '十', '块', '钱'], pinyin: 'Zhèxiē píngguǒ shí kuài qián.', en: 'These apples cost ten yuan.', fr: 'Ces pommes coûtent dix yuans.' },
+  // Theme 3
+  { themeId: 3, hanzi: '你叫什么名字？', words: ['你', '叫', '什么', '名字', '？'], pinyin: 'Nǐ jiào shénme míngzi?', en: 'What is your name?', fr: 'Comment t’appelles-tu ?' },
+  { themeId: 3, hanzi: '我爸爸是医生。', words: ['我', '爸爸', '是', '医生'], pinyin: 'Wǒ bàba shì yīshēng.', en: 'My father is a doctor.', fr: 'Mon père est médecin.' },
+  { themeId: 3, hanzi: '他是我的好朋友。', words: ['他', '是', '我的', '好', '朋友'], pinyin: 'Tā shì wǒ de hǎo péngyou.', en: 'He is my good friend.', fr: 'Il est mon bon ami.' },
+  { themeId: 3, hanzi: '我们都是同学。', words: ['我们', '都', '是', '同学'], pinyin: 'Wǒmen dōu shì tóngxué.', en: 'We are all classmates.', fr: 'Nous sommes tous camarades.' },
+  // Theme 4
+  { themeId: 4, hanzi: '今天星期几？', words: ['今天', '星期', '几', '？'], pinyin: 'Jīntiān xīngqī jǐ?', en: 'What day of the week is today?', fr: 'Quel jour sommes-nous aujourd’hui ?' },
+  { themeId: 4, hanzi: '现在是下午三点。', words: ['现在', '是', '下午', '三点'], pinyin: 'Xiànzài shì xiàwǔ sān diǎn.', en: 'It is 3 PM now.', fr: 'Il est trois heures de l’après-midi.' },
+  { themeId: 4, hanzi: '明天我去北京。', words: ['明天', '我', '去', '北京'], pinyin: 'Míngtiān wǒ qù Běijīng.', en: 'Tomorrow I go to Beijing.', fr: 'Demain je vais à Pékin.' },
+  { themeId: 4, hanzi: '你什么时候回家？', words: ['你', '什么', '时候', '回家', '？'], pinyin: 'Nǐ shénme shíhou huí jiā?', en: 'When do you go home?', fr: 'Quand rentres-tu à la maison ?' },
+  // Theme 5
+  { themeId: 5, hanzi: '火车站在哪儿？', words: ['火车站', '在', '哪儿', '？'], pinyin: 'Huǒchēzhàn zài nǎr?', en: 'Where is the train station?', fr: 'Où est la gare ?' },
+  { themeId: 5, hanzi: '我们坐出租车去。', words: ['我们', '坐', '出租车', '去'], pinyin: 'Wǒmen zuò chūzūchē qù.', en: 'We go by taxi.', fr: 'Nous y allons en taxi.' },
+  { themeId: 5, hanzi: '他坐飞机去北京。', words: ['他', '坐', '飞机', '去', '北京'], pinyin: 'Tā zuò fēijī qù Běijīng.', en: 'He takes a plane to Beijing.', fr: 'Il prend l’avion pour Pékin.' },
+  { themeId: 5, hanzi: '他在医院工作。', words: ['他', '在', '医院', '工作'], pinyin: 'Tā zài yīyuàn gōngzuò.', en: 'He works at the hospital.', fr: 'Il travaille à l’hôpital.' },
+  // Theme 6
+  { themeId: 6, hanzi: '我想喝茶。', words: ['我', '想', '喝', '茶'], pinyin: 'Wǒ xiǎng hē chá.', en: 'I want to drink tea.', fr: 'Je veux boire du thé.' },
+  { themeId: 6, hanzi: '中午我们吃米饭。', words: ['中午', '我们', '吃', '米饭'], pinyin: 'Zhōngwǔ wǒmen chī mǐfàn.', en: 'At noon we eat rice.', fr: 'À midi nous mangeons du riz.' },
+  { themeId: 6, hanzi: '我喜欢吃苹果。', words: ['我', '喜欢', '吃', '苹果'], pinyin: 'Wǒ xǐhuan chī píngguǒ.', en: 'I like eating apples.', fr: 'J’aime manger des pommes.' },
+  { themeId: 6, hanzi: '中国菜很好吃。', words: ['中国', '菜', '很', '好吃'], pinyin: 'Zhōngguó cài hěn hǎochī.', en: 'Chinese food is very tasty.', fr: 'La cuisine chinoise est très bonne.' },
+  // Theme 7
+  { themeId: 7, hanzi: '我给妈妈打电话。', words: ['我', '给', '妈妈', '打电话'], pinyin: 'Wǒ gěi māma dǎ diànhuà.', en: 'I call my mom.', fr: 'Je téléphone à maman.' },
+  { themeId: 7, hanzi: '我在北京住。', words: ['我', '在', '北京', '住'], pinyin: 'Wǒ zài Běijīng zhù.', en: 'I live in Beijing.', fr: 'J’habite à Pékin.' },
+  { themeId: 7, hanzi: '我想买衣服。', words: ['我', '想', '买', '衣服'], pinyin: 'Wǒ xiǎng mǎi yīfu.', en: 'I want to buy clothes.', fr: 'Je veux acheter des vêtements.' },
+  { themeId: 7, hanzi: '我会说汉语。', words: ['我', '会', '说', '汉语'], pinyin: 'Wǒ huì shuō Hànyǔ.', en: 'I can speak Chinese.', fr: 'Je sais parler chinois.' },
+  // Theme 8
+  { themeId: 8, hanzi: '我喜欢学习汉语。', words: ['我', '喜欢', '学习', '汉语'], pinyin: 'Wǒ xǐhuan xuéxí Hànyǔ.', en: 'I like studying Chinese.', fr: 'J’aime étudier le chinois.' },
+  { themeId: 8, hanzi: '我会写汉字。', words: ['我', '会', '写', '汉字'], pinyin: 'Wǒ huì xiě Hànzì.', en: 'I can write Chinese characters.', fr: 'Je sais écrire des caractères chinois.' },
+  { themeId: 8, hanzi: '妈妈在家看电视。', words: ['妈妈', '在家', '看', '电视'], pinyin: 'Māma zài jiā kàn diànshì.', en: 'Mom watches TV at home.', fr: 'Maman regarde la télé à la maison.' },
+  { themeId: 8, hanzi: '认识你我很高兴。', words: ['认识', '你', '我', '很', '高兴'], pinyin: 'Rènshi nǐ wǒ hěn gāoxìng.', en: 'I am very glad to meet you.', fr: 'Je suis très content de te rencontrer.' },
+  // Theme 9
+  { themeId: 9, hanzi: '今天天气很冷。', words: ['今天', '天气', '很', '冷'], pinyin: 'Jīntiān tiānqì hěn lěng.', en: 'Today the weather is very cold.', fr: 'Il fait très froid aujourd’hui.' },
+  { themeId: 9, hanzi: '书在桌子上。', words: ['书', '在', '桌子', '上'], pinyin: 'Shū zài zhuōzi shàng.', en: 'The book is on the table.', fr: 'Le livre est sur la table.' },
+  { themeId: 9, hanzi: '这件衣服很漂亮。', words: ['这件', '衣服', '很', '漂亮'], pinyin: 'Zhè jiàn yīfu hěn piàoliang.', en: 'This piece of clothing is pretty.', fr: 'Ce vêtement est très joli.' },
+  { themeId: 9, hanzi: '我家有一只小猫。', words: ['我家', '有', '一只', '小猫'], pinyin: 'Wǒ jiā yǒu yì zhī xiǎo māo.', en: 'My home has a little cat.', fr: 'Il y a un petit chat chez moi.' },
+  // Theme 10
+  { themeId: 10, hanzi: '这个杯子多少钱？', words: ['这个', '杯子', '多少', '钱', '？'], pinyin: 'Zhège bēizi duōshao qián?', en: 'How much is this cup?', fr: 'Combien coûte cette tasse ?' },
+  { themeId: 10, hanzi: '今天天气怎么样？', words: ['今天', '天气', '怎么样', '？'], pinyin: 'Jīntiān tiānqì zěnmeyàng?', en: 'How is the weather today?', fr: 'Quel temps fait-il aujourd’hui ?' },
+  { themeId: 10, hanzi: '我和他都是学生。', words: ['我', '和', '他', '都是', '学生'], pinyin: 'Wǒ hé tā dōu shì xuésheng.', en: 'He and I are both students.', fr: 'Lui et moi sommes tous deux étudiants.' },
+  { themeId: 10, hanzi: '这是我的电脑。', words: ['这', '是', '我的', '电脑'], pinyin: 'Zhè shì wǒ de diànnǎo.', en: 'This is my computer.', fr: 'C’est mon ordinateur.' },
+  // Theme 11
+  { themeId: 11, hanzi: '我哥哥在北京工作。', words: ['我', '哥哥', '在', '北京', '工作'], pinyin: 'Wǒ gēge zài Běijīng gōngzuò.', en: 'My older brother works in Beijing.', fr: 'Mon grand frère travaille à Pékin.' },
+  { themeId: 11, hanzi: '他们都是我的朋友。', words: ['他们', '都', '是', '我的', '朋友'], pinyin: 'Tāmen dōu shì wǒ de péngyou.', en: 'They are all my friends.', fr: 'Ce sont tous mes amis.' },
+  { themeId: 11, hanzi: '您好，请问您贵姓？', words: ['您好', '，', '请问', '您', '贵姓', '？'], pinyin: 'Nín hǎo, qǐngwèn nín guìxìng?', en: 'Hello, may I ask your surname?', fr: 'Bonjour, quel est votre nom de famille ?' },
+  { themeId: 11, hanzi: '我自己做饭。', words: ['我', '自己', '做饭'], pinyin: 'Wǒ zìjǐ zuòfàn.', en: 'I cook by myself.', fr: 'Je cuisine moi-même.' },
+  // Theme 12
+  { themeId: 12, hanzi: '现在八点半了。', words: ['现在', '八点', '半', '了'], pinyin: 'Xiànzài bā diǎn bàn le.', en: 'It is 8:30 now.', fr: 'Il est huit heures et demie.' },
+  { themeId: 12, hanzi: '我买了两个苹果。', words: ['我', '买了', '两', '个', '苹果'], pinyin: 'Wǒ mǎi le liǎng gè píngguǒ.', en: 'I bought two apples.', fr: 'J’ai acheté deux pommes.' },
+  { themeId: 12, hanzi: '祝你生日快乐！', words: ['祝', '你', '生日', '快乐', '！'], pinyin: 'Zhù nǐ shēngrì kuàilè!', en: 'Happy birthday to you!', fr: 'Joyeux anniversaire !' },
+  { themeId: 12, hanzi: '我去年去过中国。', words: ['我', '去年', '去过', '中国'], pinyin: 'Wǒ qùnián qù guo Zhōngguó.', en: 'I went to China last year.', fr: 'Je suis allé en Chine l’année dernière.' },
+  // Theme 13
+  { themeId: 13, hanzi: '商店在学校左边。', words: ['商店', '在', '学校', '左边'], pinyin: 'Shāngdiàn zài xuéxiào zuǒbiān.', en: 'The shop is on the left of the school.', fr: 'Le magasin est à gauche de l’école.' },
+  { themeId: 13, hanzi: '我喜欢去中国旅游。', words: ['我', '喜欢', '去', '中国', '旅游'], pinyin: 'Wǒ xǐhuan qù Zhōngguó lǚyóu.', en: 'I like traveling to China.', fr: 'J’aime voyager en Chine.' },
+  { themeId: 13, hanzi: '学校离这里很近。', words: ['学校', '离', '这里', '很', '近'], pinyin: 'Xuéxiào lí zhèlǐ hěn jìn.', en: 'The school is very close to here.', fr: 'L’école est tout près d’ici.' },
+  { themeId: 13, hanzi: '猫在椅子旁边。', words: ['猫', '在', '椅子', '旁边'], pinyin: 'Māo zài yǐzi pángbiān.', en: 'The cat is next to the chair.', fr: 'Le chat est à côté de la chaise.' },
+  // Theme 14
+  { themeId: 14, hanzi: '这碗面条很好吃。', words: ['这碗', '面条', '很', '好吃'], pinyin: 'Zhè wǎn miàntiáo hěn hǎochī.', en: 'This bowl of noodles is delicious.', fr: 'Ce bol de nouilles est délicieux.' },
+  { themeId: 14, hanzi: '这个西瓜非常甜。', words: ['这个', '西瓜', '非常', '甜'], pinyin: 'Zhège xīguā fēicháng tián.', en: 'This watermelon is extremely sweet.', fr: 'Cette pastèque est extrêmement sucrée.' },
+  { themeId: 14, hanzi: '我们七点吃晚饭。', words: ['我们', '七点', '吃', '晚饭'], pinyin: 'Wǒmen qī diǎn chī wǎnfàn.', en: 'We have dinner at seven.', fr: 'Nous dînons à sept heures.' },
+  { themeId: 14, hanzi: '我早上喝牛奶。', words: ['我', '早上', '喝', '牛奶'], pinyin: 'Wǒ zǎoshang hē niúnǎi.', en: 'I drink milk in the morning.', fr: 'Je bois du lait le matin.' },
+  // Theme 15
+  { themeId: 15, hanzi: '我每天早上跑步。', words: ['我', '每天', '早上', '跑步'], pinyin: 'Wǒ měitiān zǎoshang pǎobù.', en: 'I jog every morning.', fr: 'Je cours tous les matins.' },
+  { themeId: 15, hanzi: '你太累了，休息吧。', words: ['你', '太', '累了', '，', '休息', '吧'], pinyin: 'Nǐ tài lèi le, xiūxi ba.', en: 'You are too tired, take a rest.', fr: 'Tu es trop fatigué, repose-toi.' },
+  { themeId: 15, hanzi: '夏天我喜欢游泳。', words: ['夏天', '我', '喜欢', '游泳'], pinyin: 'Xiàtiān wǒ xǐhuan yóuyǒng.', en: 'In summer I like swimming.', fr: 'En été j’aime nager.' },
+  { themeId: 15, hanzi: '我们一起踢足球。', words: ['我们', '一起', '踢足球'], pinyin: 'Wǒmen yìqǐ tī zúqiú.', en: 'We play football together.', fr: 'Nous jouons au football ensemble.' },
+  // Theme 16
+  { themeId: 16, hanzi: '请等我五分钟。', words: ['请', '等', '我', '五', '分钟'], pinyin: 'Qǐng děng wǒ wǔ fēnzhōng.', en: 'Please wait five minutes for me.', fr: 'Attends-moi cinq minutes s’il te plaît.' },
+  { themeId: 16, hanzi: '你能帮我吗？', words: ['你', '能', '帮', '我', '吗', '？'], pinyin: 'Nǐ néng bāng wǒ ma?', en: 'Can you help me?', fr: 'Peux-tu m’aider ?' },
+  { themeId: 16, hanzi: '电影八点开始。', words: ['电影', '八点', '开始'], pinyin: 'Diànyǐng bā diǎn kāishǐ.', en: 'The movie starts at eight.', fr: 'Le film commence à huit heures.' },
+  { themeId: 16, hanzi: '这本书我看完了。', words: ['这本书', '我', '看', '完了'], pinyin: 'Zhè běn shū wǒ kàn wán le.', en: 'I finished reading this book.', fr: 'J’ai fini de lire ce livre.' },
+  // Theme 17
+  { themeId: 17, hanzi: '请回答我的问题。', words: ['请', '回答', '我的', '问题'], pinyin: 'Qǐng huídá wǒ de wèntí.', en: 'Please answer my question.', fr: 'Réponds à ma question s’il te plaît.' },
+  { themeId: 17, hanzi: '明天我有汉语考试。', words: ['明天', '我', '有', '汉语', '考试'], pinyin: 'Míngtiān wǒ yǒu Hànyǔ kǎoshì.', en: 'Tomorrow I have a Chinese exam.', fr: 'Demain j’ai un examen de chinois.' },
+  { themeId: 17, hanzi: '我的手机在桌子上。', words: ['我的', '手机', '在', '桌子', '上'], pinyin: 'Wǒ de shǒujī zài zhuōzi shàng.', en: 'My mobile phone is on the table.', fr: 'Mon téléphone portable est sur la table.' },
+  { themeId: 17, hanzi: '我希望明天天气好。', words: ['我', '希望', '明天', '天气', '好'], pinyin: 'Wǒ xīwàng míngtiān tiānqì hǎo.', en: 'I hope the weather is nice tomorrow.', fr: 'J’espère qu’il fera beau demain.' },
+  // Theme 18
+  { themeId: 18, hanzi: '你喜欢什么颜色？', words: ['你', '喜欢', '什么', '颜色', '？'], pinyin: 'Nǐ xǐhuan shénme yánsè?', en: 'What color do you like?', fr: 'Quelle couleur aimes-tu ?' },
+  { themeId: 18, hanzi: '这些花非常漂亮。', words: ['这些', '花', '非常', '漂亮'], pinyin: 'Zhèxiē huā fēicháng piàoliang.', en: 'These flowers are very pretty.', fr: 'Ces fleurs sont très jolies.' },
+  { themeId: 18, hanzi: '一年有四个季节。', words: ['一年', '有', '四', '个', '季节'], pinyin: 'Yì nián yǒu sì gè jìjié.', en: 'A year has four seasons.', fr: 'Une année compte quatre saisons.' },
+  { themeId: 18, hanzi: '今天的风很大。', words: ['今天的', '风', '很', '大'], pinyin: 'Jīntiān de fēng hěn dà.', en: 'The wind is very strong today.', fr: 'Il y a beaucoup de vent aujourd’hui.' },
+  // Theme 19
+  { themeId: 19, hanzi: '坐飞机去北京很快。', words: ['坐', '飞机', '去', '北京', '很', '快'], pinyin: 'Zuò fēijī qù Běijīng hěn kuài.', en: 'Flying to Beijing is very fast.', fr: 'Aller à Pékin en avion est très rapide.' },
+  { themeId: 19, hanzi: '这里的水果很便宜。', words: ['这里的', '水果', '很', '便宜'], pinyin: 'Zhèlǐ de shuǐguǒ hěn piányi.', en: 'The fruit here is very cheap.', fr: 'Les fruits ici sont très bon marché.' },
+  { themeId: 19, hanzi: '这个问题很容易。', words: ['这个', '问题', '很', '容易'], pinyin: 'Zhège wèntí hěn róngyì.', en: 'This question is very easy.', fr: 'Cette question est très facile.' },
+  { themeId: 19, hanzi: '我非常喜欢中国菜。', words: ['我', '非常', '喜欢', '中国菜'], pinyin: 'Wǒ fēicháng xǐhuan Zhōngguó cài.', en: 'I like Chinese food very much.', fr: 'J’aime beaucoup la cuisine chinoise.' },
+  // Theme 20
+  { themeId: 20, hanzi: '我也喜欢学习汉语。', words: ['我', '也', '喜欢', '学习', '汉语'], pinyin: 'Wǒ yě xǐhuan xuéxí Hànyǔ.', en: 'I also like studying Chinese.', fr: 'Moi aussi j’aime étudier le chinois.' },
+  { themeId: 20, hanzi: '现在已经十点了。', words: ['现在', '已经', '十点', '了'], pinyin: 'Xiànzài yǐjīng shí diǎn le.', en: 'It is already ten o’clock now.', fr: 'Il est déjà dix heures maintenant.' },
+  { themeId: 20, hanzi: '你为什么学习汉语？', words: ['你', '为什么', '学习', '汉语', '？'], pinyin: 'Nǐ wèishénme xuéxí Hànyǔ?', en: 'Why do you study Chinese?', fr: 'Pourquoi étudies-tu le chinois ?' },
+  { themeId: 20, hanzi: '我们一起去旅游吧。', words: ['我们', '一起', '去', '旅游', '吧'], pinyin: 'Wǒmen yìqǐ qù lǚyóu ba.', en: 'Let’s travel together.', fr: 'Partons en voyage ensemble.' }
+];
+
+/* ============================================================================
+   3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+   ============================================================================ */
+const STORAGE_KEY = 'hsk1_studio_editorial_v2';
+
+const DEFAULT_STATE = {
+  seenWords: [],         // array of word IDs
+  mastery: {},           // { [wordId]: 1 (review), 2 (almost), 3 (mastered) }
+  lessonScores: {},      // { [themeId]: { bestScore, completedCount } }
+  streak: 1,
+  shortsStreak: 0,
+  activityDays: {},      // { 'YYYY-MM-DD': count }
+  settings: {
+    globalPinyin: false, // Default: Masqué (Hanzi only)
+    toneColors: true,
+    showFrench: true
+  }
+};
+
+let state = loadState();
+let currentTab = 'lessons';
+let heroPreviewRevealed = false;
+let lessonTrackFilter = 'all'; // 'all' | 'core' (1-10) | 'ext' (11-20)
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    return {
+      ...DEFAULT_STATE,
+      ...parsed,
+      settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function recordActivity(points = 1) {
+  const key = getTodayKey();
+  state.activityDays[key] = (state.activityDays[key] || 0) + points;
+  // Compute consecutive active days streak
+  let streak = 0;
+  const d = new Date();
+  for (let i = 0; i < 30; i++) {
+    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (state.activityDays[k] > 0) streak++;
+    else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  state.streak = Math.max(1, streak);
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeaderUI();
+}
+
+function markWordSeen(wordId) {
+  if (!state.seenWords.includes(wordId)) {
+    state.seenWords.push(wordId);
+    if (!state.mastery[wordId]) state.mastery[wordId] = 1;
+    recordActivity(1);
+    saveState();
+  }
+}
+
+function setWordMastery(wordId, level) {
+  if (!state.seenWords.includes(wordId)) state.seenWords.push(wordId);
+  state.mastery[wordId] = level;
+  recordActivity(1);
+  saveState();
+}
+
+function getMasteredCount() {
+  return Object.values(state.mastery).filter(v => v === 3).length;
+}
+
+function getDueFlashcardsCount() {
+  return state.seenWords.filter(id => (state.mastery[id] || 1) < 3).length;
+}
+
+function updateHeaderUI() {
+  const mastered = getMasteredCount();
+  document.getElementById('header-mastered-count').textContent = mastered;
+  document.getElementById('header-streak').textContent = state.streak;
+
+  // Mini SVG gauge (r=9 => C=56.55)
+  const C = 56.55;
+  const offset = C - (mastered / VOCAB.length) * C;
+  const ring = document.getElementById('header-gauge-ring');
+  if (ring) ring.style.strokeDashoffset = offset.toFixed(2);
+
+  // Global Pinyin Toggle UI
+  const btn = document.getElementById('global-pinyin-btn');
+  const icon = document.getElementById('global-pinyin-icon');
+  const label = document.getElementById('global-pinyin-label');
+  if (state.settings.globalPinyin) {
+    btn.className = 'flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium border transition-all duration-300 bg-vermilion-soft border-vermilion/25 text-vermilion whitespace-nowrap shrink-0';
+    icon.innerHTML = ICONS.eye;
+    label.textContent = 'Pinyin : Affiché';
+  } else {
+    btn.className = 'flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium border transition-all duration-300 bg-white border-ink/[0.08] text-stonegray hover:text-ink hover:border-ink/20 whitespace-nowrap shrink-0';
+    icon.innerHTML = ICONS.eyeOff;
+    label.textContent = 'Pinyin : Masqué';
+  }
+}
+
+function toggleGlobalPinyin() {
+  state.settings.globalPinyin = !state.settings.globalPinyin;
+  saveState();
+  showToast(state.settings.globalPinyin ? 'Pinyin affiché globalement' : 'Pinyin masqué par défaut (Hanzi seul)');
+  // Re-render current active view cleanly
+  if (activeLesson) {
+    activeLesson.showPinyin = state.settings.globalPinyin;
+    renderActiveLesson();
+  } else if (currentTab === 'lessons') {
+    renderLessonsDashboard();
+  } else if (currentTab === 'flashcards') {
+    renderFlashcardsView(true);
+  } else if (currentTab === 'shorts') {
+    shortsState.cards.forEach(c => c.showPinyin = state.settings.globalPinyin);
+    renderShortsView();
+  } else if (currentTab === 'lexique') {
+    renderLexiqueView();
+  }
+}
+
+/* ============================================================================
+   4. WEB SPEECH API (MANDARIN AUDIO ENGINE)
+   ============================================================================ */
+let zhVoice = null;
+let audioWarned = false;
+
+function initVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  zhVoice = voices.find(v => v.lang === 'zh-CN')
+         || voices.find(v => v.lang.startsWith('zh-CN'))
+         || voices.find(v => v.lang.startsWith('zh'));
+}
+
+if ('speechSynthesis' in window) {
+  initVoices();
+  window.speechSynthesis.onvoiceschanged = initVoices;
+}
+
+function speakChinese(text, speed = 1.0, btnEl = null) {
+  if (!('speechSynthesis' in window)) {
+    showToast('La synthèse vocale n’est pas supportée sur ce navigateur.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  if (!zhVoice) initVoices();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'zh-CN';
+  if (zhVoice) utter.voice = zhVoice;
+  else if (!audioWarned) {
+    audioWarned = true;
+    showToast('Voix chinoise non détectée : utilisation de la voix par défaut.');
+  }
+  utter.rate = speed;
+
+  if (btnEl) {
+    btnEl.classList.add('audio-playing');
+    utter.onend = () => btnEl.classList.remove('audio-playing');
+    utter.onerror = () => btnEl.classList.remove('audio-playing');
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============================================================================
+   5. HELPERS & NAVIGATION
+   ============================================================================ */
+function renderPinyinHTML(pinyin, tones = null) {
+  if (!state.settings.toneColors || !tones || !tones.length) {
+    return `<span>${pinyin}</span>`;
+  }
+  const parts = pinyin.split(' ');
+  return parts.map((syl, idx) => `<span class="tone-${tones[idx] || 5}">${syl}</span>`).join(' ');
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('opacity-0', 'translate-y-[-6px]');
+  el.classList.add('opacity-100', 'translate-y-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add('opacity-0', 'translate-y-[-6px]');
+    el.classList.remove('opacity-100', 'translate-y-0');
+  }, 2600);
+}
+
+function initNavIcons() {
+  const map = { lessons: ICONS.bookOpen, flashcards: ICONS.layers, shorts: ICONS.smartphonePlay, lexique: ICONS.search };
+  document.querySelectorAll('[data-nav]').forEach(btn => {
+    const iconSpan = btn.querySelector('.nav-icon');
+    if (iconSpan) iconSpan.innerHTML = map[btn.dataset.nav];
+  });
+}
+
+function navigate(tab) {
+  activeLesson = null;
+  currentTab = tab;
+  document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+    const active = btn.dataset.nav === tab;
+    btn.className = `nav-btn-desktop flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-300 ${
+      active ? 'bg-white text-ink shadow-xs border border-ink/[0.06]' : 'text-stonegray hover:text-ink'
+    }`;
+  });
+  document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+    const active = btn.dataset.nav === tab;
+    btn.className = `nav-btn-mobile flex flex-col items-center justify-center gap-1 transition-colors ${
+      active ? 'text-vermilion' : 'text-stonegray'
+    }`;
+  });
+
+  if (tab === 'lessons') renderLessonsDashboard();
+  else if (tab === 'flashcards') renderFlashcardsView();
+  else if (tab === 'shorts') renderShortsView();
+  else if (tab === 'lexique') renderLexiqueView();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* ============================================================================
+   6. VIEW 1: EDITORIAL BENTO HERO + 10 THEMATIC LESSON CARDS
+   ============================================================================ */
+function getActiveTheme() {
+  // First theme that is not completed yet, or Theme 1 if all completed
+  for (const t of THEMES) {
+    if (!state.lessonScores[t.id]) return t;
+  }
+  return THEMES[0];
+}
+
+function getNextWordToDiscover(themeId) {
+  const words = VOCAB.filter(w => w.themeId === themeId);
+  return words.find(w => !state.seenWords.includes(w.id)) || words[0];
+}
+
+function getLevelLabel(seenCount) {
+  if (seenCount >= 240) return 'Maître • 300 Mots';
+  if (seenCount >= 150) return 'Avancé • HSK 1+';
+  if (seenCount >= 75) return 'Intermédiaire • HSK 1';
+  if (seenCount >= 15) return 'Initié • HSK 1';
+  return 'Débutant • HSK 1';
+}
+
+function getLast7DaysData() {
+  const dayNames = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+  const res = [];
+  const today = new Date();
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    res.push({
+      label: dayNames[d.getDay()],
+      count: state.activityDays[key] || 0,
+      isToday: i === 0
+    });
+  }
+  return res;
+}
+
+function toggleHeroPreview() {
+  heroPreviewRevealed = !heroPreviewRevealed;
+  renderLessonsDashboard();
+}
+
+function setLessonTrackFilter(val) {
+  lessonTrackFilter = val;
+  renderLessonsDashboard();
+}
+
+function renderLessonsDashboard() {
+  const main = document.getElementById('app-main');
+  const activeTheme = getActiveTheme();
+  const nextWord = getNextWordToDiscover(activeTheme.id);
+  const totalSeen = state.seenWords.length;
+  const totalMastered = getMasteredCount();
+  const dueCount = getDueFlashcardsCount();
+  const days7 = getLast7DaysData();
+  const maxDay = Math.max(3, ...days7.map(d => d.count));
+
+  // Ring progress (r=44 => C=276.46)
+  const C = 276.46;
+  const ringOffset = C - (totalSeen / VOCAB.length) * C;
+  const showHeroPinyin = state.settings.globalPinyin || heroPreviewRevealed;
+
+  const visibleThemes = THEMES.filter(t => {
+    if (lessonTrackFilter === 'core') return t.id <= 10;
+    if (lessonTrackFilter === 'ext') return t.id > 10;
+    return true;
+  });
+
+  let html = `
+    <!-- ASYMMETRIC BENTO GRID HERO -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-12 animate-in">
+      <!-- Left Main Block (7 cols / ~60%) -->
+      <div class="lg:col-span-7 studio-card rounded-[28px] p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+        <!-- Calligraphic Background Watermark -->
+        <div class="pointer-events-none select-none font-hanzi text-[180px] leading-none text-ink/[0.025] absolute -right-6 -top-8" aria-hidden="true">中文</div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-washi border border-ink/[0.07] text-[11px] font-semibold tracking-[0.12em] uppercase text-stonegray mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+            Parcours Complet • 300 Mots
+          </div>
+          <h2 class="font-serif text-4xl sm:text-[46px] leading-[1.06] tracking-[-0.01em] text-ink">
+            Maîtrisez les fondations du Mandarin
+          </h2>
+          <p class="text-sm sm:text-[15px] text-stonegray mt-3 max-w-xl leading-relaxed">
+            Apprenez 300 mots essentiels en 20 leçons progressives : caractères chinois d'abord, Pinyin à la demande, compréhension orale et phrases complètes.
+          </p>
+        </div>
+
+        <!-- Embedded "Continuer votre parcours" Card -->
+        <div class="relative z-10 mt-7 bg-washi/90 rounded-2xl p-4 sm:p-5 border border-ink/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="space-y-3 flex-1">
+            <div>
+              <p class="text-[10px] font-semibold tracking-[0.14em] uppercase text-vermilion">Continuer votre parcours</p>
+              <h3 class="font-display font-bold text-lg text-ink mt-0.5">Leçon ${activeTheme.num} : ${activeTheme.title}</h3>
+            </div>
+            <button onclick="startLesson(${activeTheme.id})" class="group btn-vermilion inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300">
+              <span>${state.seenWords.some(id => VOCAB.find(w => w.id === id && w.themeId === activeTheme.id)) ? 'Reprendre la leçon' : 'Commencer la leçon'}</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">${ICONS.arrowRight}</span>
+            </button>
+          </div>
+
+          <!-- Next Word Preview Box -->
+          <div class="bg-white rounded-xl p-3.5 border border-ink/[0.07] sm:w-52 shrink-0 shadow-2xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-stonegray">Prochain mot</span>
+              <div class="flex items-center gap-1">
+                <button onclick="speakChinese('${nextWord.hanzi}', 1.0, this)" class="w-7 h-7 rounded-lg bg-washi hover:bg-vermilion-soft text-ink hover:text-vermilion flex items-center justify-center transition-colors" title="Écouter">
+                  ${ICONS.volume}
+                </button>
+                <button onclick="toggleHeroPreview()" class="w-7 h-7 rounded-lg bg-washi hover:bg-ink/10 text-stonegray hover:text-ink flex items-center justify-center transition-colors" title="Révéler Pinyin et sens">
+                  ${showHeroPinyin ? ICONS.eyeOff : ICONS.eye}
+                </button>
+              </div>
+            </div>
+            <div class="font-hanzi text-3xl font-semibold text-ink tracking-wide">${nextWord.hanzi}</div>
+            <div class="mt-1 min-h-[28px]">
+              ${showHeroPinyin
+                ? `<p class="text-xs font-semibold">${renderPinyinHTML(nextWord.pinyin, nextWord.tones)}</p>
+                   <p class="text-[11px] text-stonegray capitalize">${nextWord.en} • ${nextWord.fr}</p>`
+                : `<p class="text-[11px] text-stonegray/70">Touchez l'œil pour révéler</p>`
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stacked Column (5 cols / ~40%) -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <!-- Top Right: Progress Ring + 7-Day Regularity -->
+        <div class="studio-card rounded-[28px] p-6 flex-1 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="relative w-24 h-24 shrink-0">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(22,22,21,0.06)" stroke-width="6"></circle>
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="url(#jadeGrad)" stroke-width="6" stroke-linecap="round"
+                    stroke-dasharray="${C}" stroke-dashoffset="${ringOffset.toFixed(2)}" class="transition-all duration-700 ease-out"></circle>
+                  <defs>
+                    <linearGradient id="jadeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#1F6E58"/>
+                      <stop offset="100%" stop-color="#2B8E73"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-display font-bold text-xl text-ink tabular-nums leading-none">${totalSeen}</span>
+                  <span class="text-[10px] text-stonegray mt-0.5">/ ${VOCAB.length}</span>
+                </div>
+              </div>
+              <div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-jade-soft text-jade border border-jade/15">
+                  ${getLevelLabel(totalSeen)}
+                </span>
+                <p class="text-sm font-semibold text-ink mt-2">Mots débloqués</p>
+                <p class="text-xs text-stonegray mt-0.5">${totalMastered} maîtrisés en flashcards</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7-Day Regularity Mini-Chart -->
+          <div class="mt-5 pt-4 border-t border-ink/[0.06]">
+            <div class="flex items-center justify-between text-[11px] text-stonegray mb-2.5">
+              <span class="font-medium">Régularité sur 7 jours</span>
+              <span class="font-semibold text-gold">${state.streak} j. consécutifs</span>
+            </div>
+            <div class="grid grid-cols-7 gap-2 items-end h-12">
+              ${days7.map(d => {
+                const h = d.count === 0 ? 18 : Math.min(100, Math.round((d.count / maxDay) * 100));
+                const barCls = d.count > 0
+                  ? (d.isToday ? 'bg-gold' : 'bg-jade')
+                  : 'bg-ink/[0.07]';
+                return `
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full max-w-[20px] rounded-full transition-all duration-500 ${barCls}" style="height: ${h}%"></div>
+                    <span class="text-[10px] ${d.isToday ? 'font-bold text-ink' : 'text-stonegray'}">${d.label}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Right: 2 Quick Access Interactive Mini-Cards -->
+        <div class="grid grid-cols-2 gap-4">
+          <button onclick="navigate('flashcards')" class="studio-card studio-card-hover rounded-[22px] p-4 sm:p-5 text-left group flex flex-col justify-between min-h-[124px]">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-9 h-9 rounded-xl bg-jade-soft text-jade flex items-center justify-center border border-jade/15">
+                ${ICONS.layers}
+              </div>
+              <span class="text-stonegray group-hover:text-ink group-hover:translate-x-0.5 transition-all">${ICONS.arrowRight}</span>
+            </div>
+            <div class="mt-3">
+              <p class="font-display font-bold text-sm text-ink">Révision Flashcards</p>
+              <p class="text-[11px] text-stonegray mt-0.5">${totalSeen === 0 ? '0 mot vu' : `${dueCount} à revoir • ${totalSeen} vus`}</p>
+            </div>
+          </button>
+
+          <button onclick="navigate('shorts')" class="studio-card studio-card-hover rounded-[22px] p-4 sm:p-5 text-left group flex flex-col justify-between min-h-[124px]">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-9 h-9 rounded-xl bg-vermilion-soft text-vermilion flex items-center justify-center border border-vermilion/15">
+                ${ICONS.smartphonePlay}
+              </div>
+              <span class="text-stonegray group-hover:text-vermilion group-hover:translate-x-0.5 transition-all">${ICONS.arrowRight}</span>
+            </div>
+            <div class="mt-3">
+              <p class="font-display font-bold text-sm text-ink">Mode Shorts</p>
+              <p class="text-[11px] text-stonegray mt-0.5">Format vertical immersif</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION HEADER FOR 20 THEMATIC LESSONS -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-stonegray">Programme complet • 300 mots</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">Les 20 leçons thématiques</h2>
+      </div>
+      <div class="inline-flex max-w-full bg-ink/[0.045] p-1 rounded-full border border-ink/[0.06] self-start sm:self-auto">
+        <button onclick="setLessonTrackFilter('all')" class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${lessonTrackFilter === 'all' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray hover:text-ink'}">Toutes (20)</button>
+        <button onclick="setLessonTrackFilter('core')" class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${lessonTrackFilter === 'core' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray hover:text-ink'}">Socle 1–150</button>
+        <button onclick="setLessonTrackFilter('ext')" class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${lessonTrackFilter === 'ext' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray hover:text-ink'}">Extension 151–300</button>
+      </div>
+    </div>
+
+    <!-- 20 LESSON CARDS GRID (3 cols desktop, 2 tablet, 1 mobile) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-in">
+  `;
+
+  visibleThemes.forEach(theme => {
+    const words = VOCAB.filter(w => w.themeId === theme.id);
+    const seenInTheme = words.filter(w => state.seenWords.includes(w.id)).length;
+    const pct = Math.round((seenInTheme / words.length) * 100);
+    const scoreInfo = state.lessonScores[theme.id];
+    const isCompleted = Boolean(scoreInfo);
+    const isCurrent = theme.id === activeTheme.id;
+
+    let statusPill = `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-washi text-stonegray border border-ink/[0.07]">À découvrir</span>`;
+    if (isCompleted) {
+      statusPill = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-jade-soft text-jade border border-jade/15">${ICONS.check} Terminée</span>`;
+    } else if (seenInTheme > 0 || isCurrent) {
+      statusPill = `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-vermilion-soft text-vermilion border border-vermilion/15"><span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>En cours</span>`;
+    }
+
+    const ctaLabel = isCompleted ? 'Refaire la leçon' : (seenInTheme > 0 ? 'Continuer' : 'Commencer');
+    const ctaClass = isCurrent
+      ? 'btn-vermilion w-full py-2.5 px-4 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-2 transition-all duration-300'
+      : 'lesson-cta-secondary w-full py-2.5 px-4 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-2 transition-all duration-300';
+
+    html += `
+      <article class="group studio-card studio-card-hover rounded-[24px] p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between">
+        <!-- Large Calligraphic Watermark (4% opacity) -->
+        <div class="pointer-events-none select-none font-hanzi text-[72px] leading-none text-ink/[0.04] absolute right-3 top-2 tracking-tighter" aria-hidden="true">
+          ${theme.watermark}
+        </div>
+
+        <div class="relative z-10">
+          <!-- Top row: Icon + Badge + Status -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-washi border border-ink/[0.07] text-ink flex items-center justify-center shrink-0">
+                ${ICONS[theme.icon]}
+              </div>
+              <span class="text-[11px] font-semibold tracking-[0.14em] uppercase text-stonegray">Leçon ${theme.num}</span>
+            </div>
+            ${statusPill}
+          </div>
+
+          <h3 class="font-display font-bold text-[17px] text-ink leading-snug">${theme.title}</h3>
+          <p class="text-xs text-stonegray mt-1.5 leading-relaxed line-clamp-2">${theme.desc}</p>
+        </div>
+
+        <div class="relative z-10 mt-6">
+          <!-- 4px Jade Gradient Progress Bar -->
+          <div class="flex items-center justify-between text-[11px] mb-2">
+            <span class="font-medium text-stonegray tabular-nums">${seenInTheme}/15 mots</span>
+            ${isCompleted ? `<span class="font-semibold text-jade">${scoreInfo.bestScore}%</span>` : `<span class="text-stonegray/70 tabular-nums">${pct}%</span>`}
+          </div>
+          <div class="w-full h-[4px] bg-ink/[0.06] rounded-full overflow-hidden mb-4">
+            <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background: linear-gradient(90deg, #1F6E58 0%, #2B8E73 100%);"></div>
+          </div>
+
+          <button onclick="startLesson(${theme.id})" class="${ctaClass}">
+            ${isCompleted ? ICONS.rotateCcw : ''}
+            <span>${ctaLabel}</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-0.5">${ICONS.arrowRight}</span>
+          </button>
+        </div>
+      </article>
+    `;
+  });
+
+  html += `</section>`;
+  main.innerHTML = html;
+}
+
+/* ============================================================================
+   7. 4-STAGE PROGRESSIVE LESSON RUNNER (REPLAYABLE ANYTIME)
+   ============================================================================ */
+let activeLesson = null;
+
+function lessonShuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startLesson(themeId) {
+  const theme = THEMES.find(t => t.id === themeId);
+  const rawWords = VOCAB.filter(w => w.themeId === themeId);
+  const rawSentences = SENTENCES.filter(s => s.themeId === themeId);
+
+  // Coherent Stage 1 order: all 15 theme words in a fresh random sequence
+  const words = lessonShuffle(rawWords);
+
+  // Coherent Stage 2 quiz: 6 random theme words, balanced & shuffled types (3 oral / 3 reading),
+  // prioritizing same-theme distractors before falling back to general HSK 1 vocabulary
+  const stage2Words = lessonShuffle(rawWords).slice(0, 6);
+  const stage2Types = lessonShuffle(
+    stage2Words.map((_, idx) => idx % 2 === 0 ? 'listen_hanzi' : 'hanzi_meaning')
+  );
+  const stage2Items = stage2Words.map((w, idx) => {
+    const sameTheme = lessonShuffle(rawWords.filter(x => x.id !== w.id));
+    const otherWords = lessonShuffle(VOCAB.filter(x => x.themeId !== themeId));
+    const distractors = [...sameTheme, ...otherWords].slice(0, 3);
+    return {
+      type: stage2Types[idx],
+      word: w,
+      options: lessonShuffle([w, ...distractors])
+    };
+  });
+
+  // Coherent Stage 3 sentences: all theme sentences shuffled, balanced & shuffled types (2 oral / 2 build),
+  // prioritizing same-theme distractors first
+  const stage3Sentences = lessonShuffle(rawSentences).slice(0, 4);
+  const stage3Types = lessonShuffle(
+    stage3Sentences.map((_, idx) => idx % 2 === 0 ? 'listen_sentence' : 'build_sentence')
+  );
+  const stage3Items = stage3Sentences.map((s, idx) => {
+    const sameTheme = lessonShuffle(rawSentences.filter(x => x.hanzi !== s.hanzi));
+    const otherSentences = lessonShuffle(SENTENCES.filter(x => x.themeId !== themeId && x.hanzi !== s.hanzi));
+    const distractors = [...sameTheme, ...otherSentences].slice(0, 3);
+    return {
+      type: stage3Types[idx],
+      sentence: s,
+      options: lessonShuffle([s, ...distractors])
+    };
+  });
+
+  activeLesson = {
+    theme,
+    words,
+    stage: 1,
+    index: 0,
+    showPinyin: state.settings.globalPinyin,
+    showMeaning: false,
+    answered: false,
+    selectedIdx: null,
+    builtTokens: [],
+    availableTokens: [],
+    stage2Items,
+    stage3Items,
+    correctCount: 0,
+    totalQuizCount: stage2Items.length + stage3Items.length
+  };
+
+  markWordSeen(words[0].id);
+  renderActiveLesson();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderLessonHeader() {
+  const stages = [
+    { n: 1, label: 'Vocabulaire' },
+    { n: 2, label: 'Oral & Mots' },
+    { n: 3, label: 'Phrases' },
+    { n: 4, label: 'Bilan' }
+  ];
+  return `
+    <div class="mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="navigate('lessons')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-stonegray hover:text-ink transition-colors">
+          ${ICONS.arrowLeft}
+          <span>Retour aux leçons</span>
+        </button>
+        <span class="text-xs font-semibold tracking-[0.08em] uppercase text-stonegray">Leçon ${activeLesson.theme.num} • ${activeLesson.theme.title}</span>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        ${stages.map(st => `
+          <div class="flex flex-col gap-1.5">
+            <div class="h-[4px] rounded-full transition-all duration-300 ${activeLesson.stage >= st.n ? 'bg-vermilion' : 'bg-ink/[0.08]'}"></div>
+            <span class="text-[11px] font-medium text-center ${activeLesson.stage === st.n ? 'text-ink font-semibold' : 'text-stonegray'}">${st.label}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderActiveLesson() {
+  const main = document.getElementById('app-main');
+  if (activeLesson.stage === 1) renderLessonStage1(main);
+  else if (activeLesson.stage === 2) renderLessonStage2(main);
+  else if (activeLesson.stage === 3) renderLessonStage3(main);
+  else renderLessonStage4(main);
+}
+
+/* --- STAGE 1: VOCABULARY --- */
+function renderLessonStage1(main) {
+  const w = activeLesson.words[activeLesson.index];
+
+  main.innerHTML = `
+    <div class="max-w-xl mx-auto animate-in">
+      ${renderLessonHeader()}
+      <div class="studio-card rounded-[28px] p-6 sm:p-9 text-center">
+        <div class="flex items-center justify-between text-[11px] font-semibold tracking-[0.12em] uppercase text-stonegray mb-6">
+          <span>Étape 1 • Vocabulaire</span>
+          <span class="tabular-nums">${activeLesson.index + 1} / ${activeLesson.words.length}</span>
+        </div>
+
+        <div class="my-4">
+          <div class="font-hanzi text-6xl sm:text-7xl font-semibold text-ink tracking-wide select-all">${w.hanzi}</div>
+          <div class="mt-4 min-h-[2rem] flex items-center justify-center">
+            ${activeLesson.showPinyin
+              ? `<p class="text-xl font-semibold tracking-wide">${renderPinyinHTML(w.pinyin, w.tones)}</p>`
+              : `<button onclick="toggleLessonPinyin()" class="inline-flex items-center gap-1.5 text-xs font-medium text-stonegray bg-washi hover:text-ink border border-ink/[0.08] px-3.5 py-1.5 rounded-full transition-colors">${ICONS.eye} Afficher le Pinyin</button>`
+            }
+          </div>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="flex items-center justify-center gap-2.5 my-6">
+          <button onclick="speakChinese('${w.hanzi}', 1.0, this)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-vermilion-soft text-vermilion border border-vermilion/20 font-semibold text-xs sm:text-sm hover:bg-vermilion hover:text-white transition-all">
+            ${ICONS.volume} Écouter
+          </button>
+          <button onclick="speakChinese('${w.hanzi}', 0.65, this)" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-washi border border-ink/[0.08] text-ink font-medium text-xs sm:text-sm hover:border-ink/20 transition-all">
+            ${ICONS.slow} Lent
+          </button>
+          ${activeLesson.showPinyin ? `<button onclick="toggleLessonPinyin()" class="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-washi border border-ink/[0.08] text-stonegray text-xs font-medium hover:text-ink">${ICONS.eyeOff}</button>` : ''}
+        </div>
+
+        <!-- Meaning & Example -->
+        ${activeLesson.showMeaning ? `
+          <div class="mt-6 pt-6 border-t border-ink/[0.07] animate-in text-left">
+            <div class="text-center mb-5">
+              <p class="font-serif text-3xl text-ink capitalize">${w.en}</p>
+              <p class="text-sm text-stonegray mt-0.5">${w.fr}</p>
+            </div>
+            <div class="bg-washi rounded-2xl p-4 border border-ink/[0.06]">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-stonegray">Exemple en contexte</span>
+                <button onclick="speakChinese('${w.example.hanzi}', 1.0, this)" class="inline-flex items-center gap-1 text-xs font-semibold text-vermilion hover:underline">${ICONS.volume} Écouter</button>
+              </div>
+              <p class="font-hanzi text-lg font-medium text-ink">${w.example.hanzi}</p>
+              ${activeLesson.showPinyin ? `<p class="text-xs text-stonegray mt-0.5">${w.example.pinyin}</p>` : ''}
+              <p class="text-xs sm:text-sm font-semibold text-ink mt-2">${w.example.en}</p>
+              <p class="text-xs text-stonegray">${w.example.fr}</p>
+            </div>
+          </div>
+        ` : `
+          <button onclick="revealLessonMeaning()" class="w-full mt-4 py-3.5 rounded-xl bg-washi border border-ink/[0.09] text-ink font-semibold text-sm hover:border-vermilion hover:text-vermilion transition-all">
+            Révéler la traduction & l'exemple
+          </button>
+        `}
+      </div>
+
+      <div class="flex items-center justify-between gap-3 mt-5">
+        <button onclick="lessonVocabStep(-1)" ${activeLesson.index === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white border border-ink/[0.08] text-sm font-semibold text-ink disabled:opacity-40">
+          ${ICONS.arrowLeft} Précédent
+        </button>
+        <button onclick="lessonVocabStep(1)" class="btn-vermilion flex-1 py-3 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all">
+          <span>${activeLesson.index === activeLesson.words.length - 1 ? 'Passer à la compréhension orale' : 'Mot suivant'}</span>
+          ${ICONS.arrowRight}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function toggleLessonPinyin() { activeLesson.showPinyin = !activeLesson.showPinyin; renderActiveLesson(); }
+function revealLessonMeaning() { activeLesson.showMeaning = true; renderActiveLesson(); }
+
+function lessonVocabStep(delta) {
+  const next = activeLesson.index + delta;
+  if (next < 0) return;
+  if (next >= activeLesson.words.length) {
+    activeLesson.stage = 2;
+    activeLesson.index = 0;
+    activeLesson.showPinyin = state.settings.globalPinyin;
+    activeLesson.answered = false;
+    activeLesson.selectedIdx = null;
+    renderActiveLesson();
+    const first = activeLesson.stage2Items[0];
+    if (first.type === 'listen_hanzi') setTimeout(() => speakChinese(first.word.hanzi), 250);
+    return;
+  }
+  activeLesson.index = next;
+  activeLesson.showPinyin = state.settings.globalPinyin;
+  activeLesson.showMeaning = false;
+  markWordSeen(activeLesson.words[next].id);
+  renderActiveLesson();
+}
+
+/* --- STAGE 2: ORAL COMPREHENSION & WORD QUIZ --- */
+function renderLessonStage2(main) {
+  const item = activeLesson.stage2Items[activeLesson.index];
+  const isListen = item.type === 'listen_hanzi';
+
+  main.innerHTML = `
+    <div class="max-w-xl mx-auto animate-in">
+      ${renderLessonHeader()}
+      <div class="studio-card rounded-[28px] p-6 sm:p-8">
+        <div class="flex items-center justify-between text-[11px] font-semibold tracking-[0.12em] uppercase text-stonegray mb-5">
+          <span>Étape 2 • ${isListen ? 'Compréhension orale' : 'Reconnaissance'}</span>
+          <span class="tabular-nums">${activeLesson.index + 1} / ${activeLesson.stage2Items.length}</span>
+        </div>
+
+        ${isListen ? `
+          <div class="text-center my-4">
+            <p class="text-sm text-stonegray mb-5">Écoutez l'audio et sélectionnez le caractère correspondant</p>
+            <div class="flex items-center justify-center gap-3">
+              <button onclick="speakChinese('${item.word.hanzi}', 1.0, this)" class="btn-vermilion w-16 h-16 rounded-full flex items-center justify-center transition-transform hover:scale-105">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+              <button onclick="speakChinese('${item.word.hanzi}', 0.65, this)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-washi border border-ink/[0.08] text-xs font-semibold text-ink">
+                ${ICONS.slow} Lent
+              </button>
+            </div>
+            <button onclick="toggleLessonPinyin()" class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-stonegray hover:text-ink">
+              ${activeLesson.showPinyin ? ICONS.eyeOff : ICONS.eye}
+              <span>${activeLesson.showPinyin ? 'Masquer Pinyin sur les choix' : 'Afficher Pinyin sur les choix'}</span>
+            </button>
+          </div>
+        ` : `
+          <div class="text-center my-4">
+            <p class="text-sm text-stonegray mb-3">Quelle est la signification de ce caractère ?</p>
+            <div class="font-hanzi text-6xl font-semibold text-ink">${item.word.hanzi}</div>
+            <div class="mt-3 min-h-[1.75rem]">
+              ${activeLesson.showPinyin
+                ? `<p class="text-lg font-semibold">${renderPinyinHTML(item.word.pinyin, item.word.tones)}</p>`
+                : `<button onclick="toggleLessonPinyin()" class="inline-flex items-center gap-1.5 text-xs font-medium text-stonegray bg-washi border border-ink/[0.08] px-3 py-1 rounded-full">${ICONS.eye} Afficher Pinyin</button>`
+              }
+            </div>
+          </div>
+        `}
+
+        <div class="grid grid-cols-2 gap-3 mt-6">
+          ${item.options.map((opt, idx) => {
+            let cls = 'bg-washi border-ink/[0.08] hover:border-vermilion text-ink';
+            if (activeLesson.answered) {
+              if (opt.id === item.word.id) cls = 'bg-jade-soft border-jade text-jade';
+              else if (idx === activeLesson.selectedIdx) cls = 'bg-vermilion-soft border-vermilion text-vermilion shake';
+              else cls = 'bg-washi border-ink/[0.04] text-stonegray/50 opacity-60';
+            }
+            return `
+              <button onclick="answerStage2(${idx})" ${activeLesson.answered ? 'disabled' : ''} class="p-4 rounded-2xl border transition-all text-center ${cls}">
+                ${isListen
+                  ? `<div class="font-hanzi text-3xl font-semibold">${opt.hanzi}</div>
+                     ${activeLesson.showPinyin || activeLesson.answered ? `<div class="text-xs font-medium mt-1 opacity-80">${opt.pinyin}</div>` : ''}`
+                  : `<div class="text-sm sm:text-base font-semibold capitalize">${opt.en}</div>
+                     <div class="text-xs opacity-75 mt-0.5">${opt.fr}</div>`
+                }
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${activeLesson.answered ? `
+          <div class="mt-6 pt-4 border-t border-ink/[0.07] flex items-center justify-between gap-3 animate-in">
+            <div>
+              <p class="text-sm font-semibold text-ink"><span class="font-hanzi text-base">${item.word.hanzi}</span> <span class="text-stonegray font-normal">(${item.word.pinyin})</span></p>
+              <p class="text-xs text-stonegray capitalize">${item.word.en} • ${item.word.fr}</p>
+            </div>
+            <button onclick="nextStage2()" class="px-5 py-2.5 rounded-xl bg-ink text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shrink-0">
+              Suivant ${ICONS.arrowRight}
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function answerStage2(idx) {
+  if (activeLesson.answered) return;
+  const item = activeLesson.stage2Items[activeLesson.index];
+  activeLesson.answered = true;
+  activeLesson.selectedIdx = idx;
+  if (item.options[idx].id === item.word.id) activeLesson.correctCount++;
+  speakChinese(item.word.hanzi);
+  renderActiveLesson();
+}
+
+function nextStage2() {
+  activeLesson.index++;
+  activeLesson.answered = false;
+  activeLesson.selectedIdx = null;
+  activeLesson.showPinyin = state.settings.globalPinyin;
+
+  if (activeLesson.index >= activeLesson.stage2Items.length) {
+    activeLesson.stage = 3;
+    activeLesson.index = 0;
+    prepareStage3Item();
+  } else {
+    const item = activeLesson.stage2Items[activeLesson.index];
+    if (item.type === 'listen_hanzi') setTimeout(() => speakChinese(item.word.hanzi), 200);
+  }
+  renderActiveLesson();
+}
+
+/* --- STAGE 3: COMPLETE SENTENCES --- */
+function prepareStage3Item() {
+  const item = activeLesson.stage3Items[activeLesson.index];
+  activeLesson.answered = false;
+  activeLesson.selectedIdx = null;
+  activeLesson.showPinyin = state.settings.globalPinyin;
+  if (item.type === 'build_sentence') {
+    activeLesson.builtTokens = [];
+    const baseTokens = item.sentence.words.map((w, i) => ({ id: i, text: w }));
+    const original = baseTokens.map(t => t.text).join('|');
+    let shuffled = lessonShuffle(baseTokens);
+    for (let tries = 0; tries < 8 && baseTokens.length > 1 && shuffled.map(t => t.text).join('|') === original; tries++) {
+      shuffled = lessonShuffle(baseTokens);
+    }
+    activeLesson.availableTokens = shuffled;
+  } else {
+    setTimeout(() => speakChinese(item.sentence.hanzi), 250);
+  }
+}
+
+function renderLessonStage3(main) {
+  const item = activeLesson.stage3Items[activeLesson.index];
+  const isListen = item.type === 'listen_sentence';
+
+  main.innerHTML = `
+    <div class="max-w-xl mx-auto animate-in">
+      ${renderLessonHeader()}
+      <div class="studio-card rounded-[28px] p-6 sm:p-8">
+        <div class="flex items-center justify-between text-[11px] font-semibold tracking-[0.12em] uppercase text-stonegray mb-5">
+          <span>Étape 3 • ${isListen ? 'Phrase à l’oral' : 'Construction de phrase'}</span>
+          <span class="tabular-nums">${activeLesson.index + 1} / ${activeLesson.stage3Items.length}</span>
+        </div>
+
+        ${isListen ? `
+          <div class="text-center mb-6">
+            <p class="text-sm text-stonegray mb-4">Écoutez la phrase complète et choisissez sa traduction</p>
+            <div class="flex items-center justify-center gap-2.5">
+              <button onclick="speakChinese('${item.sentence.hanzi}', 1.0, this)" class="btn-vermilion inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold">${ICONS.volume} Écouter la phrase</button>
+              <button onclick="speakChinese('${item.sentence.hanzi}', 0.65, this)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-washi border border-ink/[0.08] text-xs font-semibold text-ink">${ICONS.slow} Lent</button>
+            </div>
+            ${activeLesson.answered || activeLesson.showPinyin ? `
+              <div class="mt-4 p-3.5 rounded-2xl bg-washi border border-ink/[0.06]">
+                <p class="font-hanzi text-xl font-semibold text-ink">${item.sentence.hanzi}</p>
+                <p class="text-xs text-stonegray mt-1">${item.sentence.pinyin}</p>
+              </div>
+            ` : `
+              <button onclick="toggleLessonPinyin()" class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-stonegray hover:text-ink">${ICONS.eye} Afficher Hanzi & Pinyin</button>
+            `}
+          </div>
+
+          <div class="space-y-2.5">
+            ${item.options.map((opt, idx) => {
+              let cls = 'bg-washi border-ink/[0.08] hover:border-vermilion text-ink';
+              if (activeLesson.answered) {
+                if (opt.hanzi === item.sentence.hanzi) cls = 'bg-jade-soft border-jade text-jade';
+                else if (idx === activeLesson.selectedIdx) cls = 'bg-vermilion-soft border-vermilion text-vermilion shake';
+                else cls = 'bg-washi border-ink/[0.04] text-stonegray/50 opacity-60';
+              }
+              return `
+                <button onclick="answerStage3Listen(${idx})" ${activeLesson.answered ? 'disabled' : ''} class="w-full p-3.5 rounded-2xl border text-left transition-all ${cls}">
+                  <p class="text-sm font-semibold">${opt.en}</p>
+                  <p class="text-xs opacity-75 mt-0.5">${opt.fr}</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="mb-5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-stonegray mb-1">Traduisez en chinois</p>
+            <p class="font-serif text-2xl sm:text-3xl text-ink">${item.sentence.en}</p>
+            <p class="text-sm text-stonegray">${item.sentence.fr}</p>
+            <button onclick="toggleLessonPinyin()" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-stonegray hover:text-ink">
+              ${activeLesson.showPinyin ? ICONS.eyeOff : ICONS.eye}
+              <span>${activeLesson.showPinyin ? 'Masquer l’indice Pinyin' : 'Afficher l’indice Pinyin'}</span>
+            </button>
+            ${activeLesson.showPinyin ? `<p class="text-xs font-semibold text-vermilion mt-1">${item.sentence.pinyin}</p>` : ''}
+          </div>
+
+          <div class="min-h-[68px] p-3 rounded-2xl bg-washi border border-dashed border-ink/20 flex flex-wrap gap-2 items-center mb-5">
+            ${activeLesson.builtTokens.length === 0
+              ? `<span class="text-xs text-stonegray">Touchez les caractères ci-dessous dans le bon ordre...</span>`
+              : activeLesson.builtTokens.map((t, i) => `
+                  <button onclick="removeBuiltToken(${i})" ${activeLesson.answered ? 'disabled' : ''} class="font-hanzi text-lg font-semibold px-3.5 py-1.5 rounded-xl bg-white border border-ink/15 shadow-2xs hover:border-vermilion">
+                    ${t.text}
+                  </button>
+                `).join('')
+            }
+          </div>
+
+          <div class="flex flex-wrap gap-2 justify-center mb-5">
+            ${activeLesson.availableTokens.map((t, i) => `
+              <button onclick="addBuiltToken(${i})" ${activeLesson.answered ? 'disabled' : ''} class="font-hanzi text-lg font-semibold px-4 py-2 rounded-xl bg-white border border-ink/15 hover:border-vermilion shadow-2xs transition-all">
+                ${t.text}
+              </button>
+            `).join('')}
+          </div>
+
+          ${!activeLesson.answered ? `
+            <button onclick="checkBuiltSentence()" ${activeLesson.builtTokens.length === 0 ? 'disabled' : ''} class="btn-vermilion w-full py-3 rounded-xl font-semibold text-sm disabled:opacity-40">
+              Vérifier ma phrase
+            </button>
+          ` : `
+            <div class="p-4 rounded-2xl ${activeLesson.selectedIdx === 1 ? 'bg-jade-soft border border-jade/25' : 'bg-vermilion-soft border border-vermilion/25'} mb-4">
+              <p class="text-xs font-semibold uppercase tracking-wider ${activeLesson.selectedIdx === 1 ? 'text-jade' : 'text-vermilion'} mb-1">
+                ${activeLesson.selectedIdx === 1 ? 'Parfait' : 'Correction'}
+              </p>
+              <p class="font-hanzi text-xl font-semibold text-ink">${item.sentence.hanzi}</p>
+              <p class="text-xs text-stonegray mt-0.5">${item.sentence.pinyin}</p>
+            </div>
+          `}
+        `}
+
+        ${activeLesson.answered ? `
+          <div class="mt-5 flex justify-end">
+            <button onclick="nextStage3()" class="px-6 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold inline-flex items-center gap-1.5">
+              <span>${activeLesson.index === activeLesson.stage3Items.length - 1 ? 'Voir mon bilan' : 'Phrase suivante'}</span>
+              ${ICONS.arrowRight}
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function answerStage3Listen(idx) {
+  if (activeLesson.answered) return;
+  const item = activeLesson.stage3Items[activeLesson.index];
+  activeLesson.answered = true;
+  activeLesson.selectedIdx = idx;
+  if (item.options[idx].hanzi === item.sentence.hanzi) activeLesson.correctCount++;
+  renderActiveLesson();
+}
+
+function addBuiltToken(idx) {
+  activeLesson.builtTokens.push(activeLesson.availableTokens.splice(idx, 1)[0]);
+  renderActiveLesson();
+}
+function removeBuiltToken(idx) {
+  activeLesson.availableTokens.push(activeLesson.builtTokens.splice(idx, 1)[0]);
+  renderActiveLesson();
+}
+
+function checkBuiltSentence() {
+  const item = activeLesson.stage3Items[activeLesson.index];
+  const ok = activeLesson.builtTokens.map(t => t.text).join('') === item.sentence.words.join('');
+  activeLesson.answered = true;
+  activeLesson.selectedIdx = ok ? 1 : 0;
+  if (ok) activeLesson.correctCount++;
+  speakChinese(item.sentence.hanzi);
+  renderActiveLesson();
+}
+
+function nextStage3() {
+  activeLesson.index++;
+  if (activeLesson.index >= activeLesson.stage3Items.length) {
+    const score = Math.round((activeLesson.correctCount / activeLesson.totalQuizCount) * 100);
+    const prev = state.lessonScores[activeLesson.theme.id];
+    state.lessonScores[activeLesson.theme.id] = {
+      bestScore: prev ? Math.max(prev.bestScore, score) : score,
+      completedCount: (prev ? prev.completedCount : 0) + 1
+    };
+    recordActivity(3);
+    saveState();
+    activeLesson.stage = 4;
+    activeLesson.finalScore = score;
+    renderActiveLesson();
+    return;
+  }
+  prepareStage3Item();
+  renderActiveLesson();
+}
+
+/* --- STAGE 4: LESSON SUMMARY --- */
+function renderLessonStage4(main) {
+  const nextTheme = THEMES.find(t => t.id === activeLesson.theme.id + 1);
+  main.innerHTML = `
+    <div class="max-w-xl mx-auto animate-in">
+      ${renderLessonHeader()}
+      <div class="studio-card rounded-[28px] p-8 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-jade-soft text-jade border border-jade/15 mx-auto flex items-center justify-center mb-4">
+          ${ICONS.check}
+        </div>
+        <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-jade">Leçon ${activeLesson.theme.num} complétée</p>
+        <h2 class="font-serif text-4xl text-ink mt-1">${activeLesson.theme.title}</h2>
+
+        <div class="grid grid-cols-2 gap-3 my-7">
+          <div class="p-4 rounded-2xl bg-washi border border-ink/[0.06]">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stonegray">Précision</p>
+            <p class="font-display font-bold text-3xl text-jade mt-1 tabular-nums">${activeLesson.finalScore}%</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-washi border border-ink/[0.06]">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stonegray">Flashcards</p>
+            <p class="font-display font-bold text-3xl text-vermilion mt-1 tabular-nums">+${activeLesson.words.length}</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-stonegray mb-6">Ces 15 mots sont désormais disponibles dans vos Flashcards et dans le mode Shorts.</p>
+
+        <div class="space-y-2.5">
+          ${nextTheme ? `
+            <button onclick="startLesson(${nextTheme.id})" class="btn-vermilion w-full py-3.5 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2">
+              <span>Leçon suivante : ${nextTheme.title}</span>
+              ${ICONS.arrowRight}
+            </button>
+          ` : ''}
+          <button onclick="navigate('flashcards')" class="w-full py-3 rounded-xl bg-ink text-white font-semibold text-sm">
+            Réviser en Flashcards
+          </button>
+          <button onclick="startLesson(${activeLesson.theme.id})" class="w-full py-3 rounded-xl bg-washi border border-ink/[0.09] text-ink font-semibold text-sm inline-flex items-center justify-center gap-2 hover:border-vermilion">
+            ${ICONS.rotateCcw} Refaire cette leçon
+          </button>
+          <button onclick="navigate('lessons')" class="w-full py-2.5 text-stonegray font-medium text-xs hover:text-ink">
+            Retour au tableau de bord
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   8. VIEW 2: SMART FLASHCARDS (SEEN WORDS + STRICT 3-STEP REVEAL)
+   ============================================================================ */
+let fcState = {
+  filter: 'due',
+  deck: [],
+  index: 0,
+  step: 1,
+  mode: 'cards',        // 'cards' | 'builder'
+  sbInputMode: 'tiles', // 'tiles' | 'type'
+  builder: null
+};
+
+const FC_SB_PUNCT = ['，', '？', '！', '。', '、', '；', '：'];
+
+function fcSbEscapeAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function fcSbNormalizeZh(str) {
+  return String(str || '')
+    .replace(/[\s，。？！、；：,.?!;:'"“”‘’()（）\-—·]/g, '')
+    .trim();
+}
+
+function fcSbShuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function pickSentenceForFlashcard(card, excludeHanzi = null) {
+  const withoutPrev = (arr) => excludeHanzi ? arr.filter(s => s.hanzi !== excludeHanzi) : arr;
+
+  if (card) {
+    const exact = withoutPrev(SENTENCES.filter(s =>
+      s.words.includes(card.hanzi) || s.hanzi.includes(card.hanzi)
+    ));
+    if (exact.length > 0) return exact[Math.floor(Math.random() * exact.length)];
+
+    const sameTheme = withoutPrev(SENTENCES.filter(s => s.themeId === card.themeId));
+    if (sameTheme.length > 0) return sameTheme[Math.floor(Math.random() * sameTheme.length)];
+  }
+
+  const allPool = withoutPrev(SENTENCES);
+  const pool = allPool.length > 0 ? allPool : SENTENCES;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function initFcSentenceBuilder(card = null, excludeHanzi = null) {
+  const sentence = pickSentenceForFlashcard(card, excludeHanzi);
+  const targetTokens = sentence.words.filter(t => !FC_SB_PUNCT.includes(t));
+  const targetSet = new Set(targetTokens);
+  const distractorCount = targetTokens.length <= 3 ? 2 : 3;
+
+  // Pick plausible distractors ("intrus") from same theme first, then general VOCAB
+  const sameThemeCandidates = fcSbShuffle(
+    VOCAB.filter(w => w.themeId === sentence.themeId && !targetSet.has(w.hanzi)).map(w => w.hanzi)
+  );
+  const otherCandidates = fcSbShuffle(
+    VOCAB.filter(w => w.themeId !== sentence.themeId && !targetSet.has(w.hanzi)).map(w => w.hanzi)
+  );
+
+  const distractors = [];
+  for (const w of [...sameThemeCandidates, ...otherCandidates]) {
+    if (distractors.length >= distractorCount) break;
+    if (!distractors.includes(w) && !targetSet.has(w)) distractors.push(w);
+  }
+
+  let rawBank = [
+    ...targetTokens.map(text => ({ text, isDistractor: false })),
+    ...distractors.map(text => ({ text, isDistractor: true }))
+  ];
+
+  // Ensure the correct tokens do not remain in exact reading order after shuffling
+  let shuffled = fcSbShuffle(rawBank);
+  const isAlreadyOrdered = (arr) => arr
+    .filter(item => !item.isDistractor)
+    .map(item => item.text)
+    .join('|') === targetTokens.join('|');
+  for (let tries = 0; tries < 8 && targetTokens.length > 1 && isAlreadyOrdered(shuffled); tries++) {
+    shuffled = fcSbShuffle(rawBank);
+  }
+
+  fcState.builder = {
+    cardId: card ? card.id : null,
+    sentence,
+    targetTokens,
+    distractorCount: distractors.length,
+    bank: shuffled.map((item, idx) => ({ idx, text: item.text, used: false })),
+    answerSlots: [], // array of bank indices in user-selected order
+    typedText: '',   // raw Chinese text entered in 'type' mode
+    status: null,    // null | 'correct' | 'wrong'
+    showPinyin: false,
+    shakeTick: false
+  };
+}
+
+function renderFcSbTypedDiff(sb) {
+  const userChars = Array.from(fcSbNormalizeZh(sb.typedText));
+  const targetChars = Array.from(fcSbNormalizeZh(sb.targetTokens.join('')));
+  if (userChars.length === 0) return '';
+  return `
+    <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+      <span class="text-stonegray font-medium mr-1">Votre saisie :</span>
+      ${userChars.map((ch, i) => {
+        const match = targetChars[i] === ch;
+        return `<span class="font-hanzi text-sm font-semibold px-1.5 py-0.5 rounded-md border ${
+          match ? 'bg-jade-soft border-jade/30 text-jade' : 'bg-vermilion-soft border-vermilion/35 text-vermilion line-through'
+        }">${fcSbEscapeAttr(ch)}</span>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderFcSentenceBuilderHTML(isEmbedded = false) {
+  const sb = fcState.builder;
+  if (!sb) return '';
+
+  const isTypeMode = fcState.sbInputMode === 'type';
+  const showHintPinyin = state.settings.globalPinyin || sb.showPinyin;
+  const isDone = sb.status !== null;
+  const isCorrect = sb.status === 'correct';
+  const isWrong = sb.status === 'wrong';
+  const canSubmit = isTypeMode ? fcSbNormalizeZh(sb.typedText).length > 0 : sb.answerSlots.length > 0;
+
+  let answerZoneCls = 'bg-washi border-dashed border-ink/20';
+  if (isCorrect) answerZoneCls = 'bg-jade-soft border-solid border-jade/40';
+  else if (isWrong) answerZoneCls = `bg-vermilion-soft border-solid border-vermilion/40${sb.shakeTick ? ' shake' : ''}`;
+
+  let interactiveBodyHTML = '';
+  if (isTypeMode) {
+    let inputCls = 'bg-washi border-ink/[0.14] text-ink focus:bg-white focus:border-vermilion';
+    if (isCorrect) inputCls = 'bg-jade-soft border-jade/45 text-jade';
+    else if (isWrong) inputCls = `bg-vermilion-soft border-vermilion/45 text-vermilion${sb.shakeTick ? ' shake' : ''}`;
+
+    interactiveBodyHTML = `
+      <div>
+        <label for="fc-sb-type-input" class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-stonegray mb-2">Tapez la phrase en chinois</label>
+        <input
+          id="fc-sb-type-input"
+          type="text"
+          lang="zh-CN"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          value="${fcSbEscapeAttr(sb.typedText)}"
+          oninput="fcSbTypeInput(this.value)"
+          onkeydown="fcSbTypeKeydown(event)"
+          ${isDone ? 'disabled' : ''}
+          placeholder="Tapez la phrase en hanzi…"
+          class="w-full px-4 py-3.5 rounded-2xl border font-hanzi text-lg sm:text-xl font-medium transition-colors focus:outline-none disabled:opacity-90 ${inputCls}"
+        />
+        ${isWrong ? renderFcSbTypedDiff(sb) : `
+          <p class="text-[11px] text-stonegray/75 mt-2">Ponctuation et espaces facultatifs • Entrée pour valider</p>
+        `}
+      </div>
+    `;
+  } else {
+    const answerContent = sb.answerSlots.length === 0
+      ? `<span class="text-xs text-stonegray/75 select-none">Cliquez sur les mots ci-dessous pour former la phrase…</span>`
+      : sb.answerSlots.map((bankIdx, pos) => {
+          const token = sb.bank[bankIdx];
+          let btnCls = 'bg-white border-ink/15 text-ink hover:border-vermilion hover:text-vermilion shadow-2xs';
+          if (isCorrect) {
+            btnCls = 'bg-white border-jade/50 text-jade shadow-2xs cursor-default';
+          } else if (isWrong) {
+            const posOk = sb.targetTokens[pos] === token.text;
+            btnCls = posOk
+              ? 'bg-white border-jade/50 text-jade shadow-2xs cursor-default'
+              : 'bg-white border-vermilion/60 text-vermilion shadow-2xs cursor-default';
+          }
+          return `
+            <button
+              type="button"
+              onclick="fcSbRemove(${pos})"
+              ${isDone ? 'disabled' : ''}
+              class="font-hanzi text-base sm:text-lg font-semibold px-3 sm:px-3.5 py-1.5 rounded-xl border transition-all ${btnCls}"
+              title="${isDone ? '' : 'Cliquer pour retirer ce mot'}"
+            >${token.text}</button>
+          `;
+        }).join('');
+
+    const bankContent = sb.bank.map((slot, idx) => {
+      if (slot.used) {
+        // Empty greyed-out placeholder matching exact button width so the bank never shifts
+        return `
+          <span
+            aria-hidden="true"
+            class="font-hanzi text-base sm:text-lg font-semibold px-3 sm:px-3.5 py-1.5 rounded-xl bg-ink/[0.07] border border-dashed border-ink/[0.15] select-none pointer-events-none"
+          ><span class="invisible">${slot.text}</span></span>
+        `;
+      }
+      return `
+        <button
+          type="button"
+          onclick="fcSbAdd(${idx})"
+          ${isDone ? 'disabled' : ''}
+          class="font-hanzi text-base sm:text-lg font-semibold px-3 sm:px-3.5 py-1.5 rounded-xl bg-white border border-ink/15 text-ink shadow-2xs hover:border-vermilion hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:border-ink/15"
+        >${slot.text}</button>
+      `;
+    }).join('');
+
+    interactiveBodyHTML = `
+      <!-- Answer Zone -->
+      <div class="min-h-[68px] p-3 rounded-2xl border transition-colors flex flex-wrap gap-2 items-center ${answerZoneCls}">
+        ${answerContent}
+      </div>
+
+      <!-- Shuffled Word Bank (with empty greyed-out slots for used words) -->
+      <div class="mt-4">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-stonegray mb-2">Banque de mots</p>
+        <div class="flex flex-wrap gap-2">
+          ${bankContent}
+        </div>
+      </div>
+    `;
+  }
+
+  const feedbackBanner = isDone ? `
+    <div class="mt-4 p-3.5 sm:p-4 rounded-2xl border animate-in ${isCorrect ? 'bg-jade-soft border-jade/25' : 'bg-vermilion-soft border-vermilion/25'}">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] ${isCorrect ? 'text-jade' : 'text-vermilion'}">
+          ${isCorrect ? ICONS.check : ICONS.x}
+          ${isCorrect ? 'Exact ! Bravo' : 'Pas tout à fait — correction'}
+        </span>
+        <button type="button" onclick="fcSbSpeak()" class="inline-flex items-center gap-1 text-xs font-semibold ${isCorrect ? 'text-jade' : 'text-vermilion'} hover:underline">
+          ${ICONS.volume} Écouter
+        </button>
+      </div>
+      <p class="font-hanzi text-lg sm:text-xl font-semibold text-ink">${sb.sentence.hanzi}</p>
+      <p class="text-xs text-stonegray mt-0.5">${sb.sentence.pinyin}</p>
+      <p class="text-xs text-ink/80 mt-1"><span class="font-semibold">${sb.sentence.en}</span> • ${sb.sentence.fr}</p>
+    </div>
+  ` : '';
+
+  return `
+    <section class="studio-card rounded-[28px] p-5 sm:p-7 ${isEmbedded ? 'mt-6' : ''} text-left animate-in" aria-label="Construction de phrase">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] uppercase text-vermilion">Construction de phrase</span>
+          <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-washi border border-ink/[0.07] text-stonegray">${isTypeMode ? `Saisie libre • ${sb.targetTokens.length} mots` : `${sb.targetTokens.length} mots • ${sb.distractorCount} intrus`}</span>
+        </div>
+        <button type="button" onclick="fcSbNext()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-stonegray hover:text-ink transition-colors whitespace-nowrap" title="Changer de phrase">
+          ${ICONS.rotateCcw}
+          <span>Autre phrase</span>
+        </button>
+      </div>
+
+      <div class="mb-4">
+        <p class="font-serif text-2xl sm:text-[28px] leading-tight text-ink">${sb.sentence.fr}</p>
+        <p class="text-xs sm:text-sm text-stonegray mt-0.5">${sb.sentence.en}</p>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mt-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="fcSbTogglePinyin()" class="inline-flex items-center gap-1.5 text-xs font-medium text-stonegray hover:text-ink transition-colors">
+              ${showHintPinyin ? ICONS.eyeOff : ICONS.eye}
+              <span>${showHintPinyin ? 'Masquer l’indice Pinyin' : 'Indice Pinyin'}</span>
+            </button>
+            <button type="button" onclick="fcSbSpeak()" class="inline-flex items-center gap-1 text-xs font-semibold text-vermilion hover:underline">
+              ${ICONS.volume} Écouter
+            </button>
+          </div>
+          <div class="inline-flex bg-ink/[0.045] p-0.5 rounded-full border border-ink/[0.06]" role="group" aria-label="Mode de réponse">
+            <button type="button" onclick="setFcSbInputMode('tiles')" class="px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-all ${!isTypeMode ? 'bg-white text-ink shadow-2xs' : 'text-stonegray hover:text-ink'}">Mots</button>
+            <button type="button" onclick="setFcSbInputMode('type')" class="px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-all ${isTypeMode ? 'bg-white text-ink shadow-2xs' : 'text-stonegray hover:text-ink'}">Taper</button>
+          </div>
+        </div>
+        ${showHintPinyin ? `<p class="text-xs font-semibold text-vermilion mt-1.5">${sb.sentence.pinyin}</p>` : ''}
+      </div>
+
+      ${interactiveBodyHTML}
+
+      ${feedbackBanner}
+
+      <!-- Action Controls -->
+      <div class="mt-4 flex flex-wrap items-center gap-2.5">
+        ${!isDone ? `
+          <button
+            id="fc-sb-validate-btn"
+            type="button"
+            onclick="fcSbValidate()"
+            ${canSubmit ? '' : 'disabled'}
+            class="btn-vermilion flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-all"
+          >
+            ${ICONS.check}
+            <span>Valider la phrase</span>
+          </button>
+          <button
+            id="fc-sb-clear-btn"
+            type="button"
+            onclick="fcSbClear()"
+            ${canSubmit ? '' : 'disabled'}
+            class="py-2.5 px-4 rounded-xl bg-washi border border-ink/[0.09] text-ink text-xs sm:text-sm font-medium hover:border-ink/25 disabled:opacity-40 transition-all"
+          >
+            Effacer
+          </button>
+        ` : `
+          <button
+            type="button"
+            onclick="fcSbRetry()"
+            class="py-2.5 px-4 rounded-xl bg-washi border border-ink/[0.1] text-ink text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 hover:border-vermilion transition-all"
+          >
+            ${ICONS.rotateCcw}
+            <span>Réessayer</span>
+          </button>
+          <button
+            type="button"
+            onclick="fcSbNext()"
+            class="btn-vermilion flex-1 min-w-[150px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-all"
+          >
+            <span>Phrase suivante</span>
+            ${ICONS.arrowRight}
+          </button>
+        `}
+      </div>
+    </section>
+  `;
+}
+
+function setFlashcardMode(mode) {
+  fcState.mode = mode;
+  if (mode === 'builder' && !fcState.builder) {
+    initFcSentenceBuilder(fcState.deck[fcState.index] || null);
+  }
+  renderFlashcardsView(true);
+}
+
+function setFcSbInputMode(inputMode) {
+  if (fcState.sbInputMode === inputMode) return;
+  fcState.sbInputMode = inputMode;
+  if (fcState.builder && fcState.builder.status !== null) {
+    fcState.builder.status = null;
+    fcState.builder.shakeTick = false;
+  }
+  renderFlashcardsView(true);
+  if (inputMode === 'type') {
+    const inp = document.getElementById('fc-sb-type-input');
+    if (inp && !inp.disabled) inp.focus();
+  }
+}
+
+function fcSbTypeInput(val) {
+  const sb = fcState.builder;
+  if (!sb || sb.status !== null) return;
+  sb.typedText = val;
+  sb.shakeTick = false;
+  const hasText = fcSbNormalizeZh(val).length > 0;
+  const vBtn = document.getElementById('fc-sb-validate-btn');
+  const cBtn = document.getElementById('fc-sb-clear-btn');
+  if (vBtn) vBtn.disabled = !hasText;
+  if (cBtn) cBtn.disabled = !hasText;
+}
+
+function fcSbTypeKeydown(event) {
+  // Ignore Enter used to commit a Chinese IME candidate
+  if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+  const sb = fcState.builder;
+  if (!sb || sb.status !== null) return;
+  if (fcSbNormalizeZh(sb.typedText).length > 0) {
+    event.preventDefault();
+    fcSbValidate();
+  }
+}
+
+function fcSbAdd(bankIdx) {
+  const sb = fcState.builder;
+  if (!sb || sb.status !== null) return;
+  const slot = sb.bank[bankIdx];
+  if (!slot || slot.used) return;
+  slot.used = true;
+  sb.answerSlots.push(bankIdx);
+  sb.shakeTick = false;
+  renderFlashcardsView(true);
+}
+
+function fcSbRemove(answerPos) {
+  const sb = fcState.builder;
+  if (!sb || sb.status !== null) return;
+  if (answerPos < 0 || answerPos >= sb.answerSlots.length) return;
+  const [bankIdx] = sb.answerSlots.splice(answerPos, 1);
+  if (sb.bank[bankIdx]) sb.bank[bankIdx].used = false;
+  sb.shakeTick = false;
+  renderFlashcardsView(true);
+}
+
+function fcSbClear() {
+  const sb = fcState.builder;
+  if (!sb || sb.status !== null) return;
+  if (fcState.sbInputMode === 'type') {
+    sb.typedText = '';
+    sb.shakeTick = false;
+    renderFlashcardsView(true);
+    const inp = document.getElementById('fc-sb-type-input');
+    if (inp) inp.focus();
+    return;
+  }
+  sb.bank.forEach(slot => { slot.used = false; });
+  sb.answerSlots = [];
+  sb.shakeTick = false;
+  renderFlashcardsView(true);
+}
+
+function fcSbValidate() {
+  const sb = fcState.builder;
+  if (!sb || sb.status !== null) return;
+  let ok = false;
+  if (fcState.sbInputMode === 'type') {
+    const user = fcSbNormalizeZh(sb.typedText);
+    if (!user) return;
+    const target = fcSbNormalizeZh(sb.targetTokens.join(''));
+    ok = user === target;
+  } else {
+    if (sb.answerSlots.length === 0) return;
+    const built = sb.answerSlots.map(i => sb.bank[i].text).join('');
+    const target = sb.targetTokens.join('');
+    ok = built === target;
+  }
+  sb.status = ok ? 'correct' : 'wrong';
+  sb.shakeTick = !ok;
+  speakChinese(sb.sentence.hanzi);
+  renderFlashcardsView(true);
+}
+
+function fcSbRetry() {
+  const sb = fcState.builder;
+  if (!sb) return;
+  sb.bank.forEach(slot => { slot.used = false; });
+  sb.answerSlots = [];
+  sb.typedText = '';
+  sb.status = null;
+  sb.shakeTick = false;
+  renderFlashcardsView(true);
+  if (fcState.sbInputMode === 'type') {
+    const inp = document.getElementById('fc-sb-type-input');
+    if (inp) inp.focus();
+  }
+}
+
+function fcSbNext() {
+  const currentCard = fcState.deck[fcState.index] || null;
+  const prevHanzi = fcState.builder ? fcState.builder.sentence.hanzi : null;
+  // In standalone builder mode, pick from all sentences cleanly; in cards mode, stay relevant to current card
+  initFcSentenceBuilder(fcState.mode === 'builder' ? null : currentCard, prevHanzi);
+  renderFlashcardsView(true);
+  if (fcState.sbInputMode === 'type') {
+    const inp = document.getElementById('fc-sb-type-input');
+    if (inp) inp.focus();
+  }
+}
+
+function fcSbTogglePinyin() {
+  if (!fcState.builder) return;
+  fcState.builder.showPinyin = !fcState.builder.showPinyin;
+  renderFlashcardsView(true);
+}
+
+function fcSbSpeak() {
+  if (!fcState.builder) return;
+  speakChinese(fcState.builder.sentence.hanzi);
+}
+
+function buildFlashcardDeck() {
+  let pool = VOCAB.filter(w => state.seenWords.includes(w.id));
+  if (fcState.filter === 'due') {
+    const due = pool.filter(w => (state.mastery[w.id] || 1) < 3);
+    pool = due.length > 0 ? due : pool;
+    pool.sort((a, b) => (state.mastery[a.id] || 1) - (state.mastery[b.id] || 1));
+  } else if (fcState.filter === 'mastered') {
+    pool = pool.filter(w => state.mastery[w.id] === 3);
+  } else {
+    pool.sort(() => Math.random() - 0.5);
+  }
+  fcState.deck = pool;
+  fcState.index = 0;
+  fcState.step = state.settings.globalPinyin ? 2 : 1;
+  initFcSentenceBuilder(pool[0] || null);
+}
+
+function loadLesson1PreviewForFlashcards() {
+  VOCAB.filter(w => w.themeId === 1).forEach(w => markWordSeen(w.id));
+  showToast('15 mots de la Leçon 01 chargés en aperçu.');
+  renderFlashcardsView(false);
+}
+
+function renderFlashcardsView(keepDeck = false) {
+  const main = document.getElementById('app-main');
+
+  if (state.seenWords.length === 0) {
+    main.innerHTML = `
+      <div class="max-w-md mx-auto text-center py-12 animate-in">
+        <div class="w-16 h-16 rounded-2xl bg-white border border-ink/[0.08] mx-auto flex items-center justify-center text-ink mb-5 shadow-xs">
+          ${ICONS.layers}
+        </div>
+        <h2 class="font-serif text-3xl text-ink">Vos Flashcards vous attendent</h2>
+        <p class="text-sm text-stonegray mt-2 mb-7 leading-relaxed">
+          Vos cartes de révision se remplissent automatiquement avec le vocabulaire découvert dans les leçons. Commencez la Leçon 01 pour débloquer vos premiers caractères.
+        </p>
+        <div class="space-y-3">
+          <button onclick="startLesson(1)" class="btn-vermilion w-full py-3.5 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2">
+            <span>Commencer la Leçon 01</span>
+            ${ICONS.arrowRight}
+          </button>
+          <button onclick="loadLesson1PreviewForFlashcards()" class="w-full py-3 rounded-xl bg-white border border-ink/[0.1] text-ink font-medium text-sm hover:border-vermilion transition-colors">
+            Charger les 15 mots de la Leçon 01 en aperçu
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (!keepDeck || fcState.deck.length === 0) buildFlashcardDeck();
+
+  const card = fcState.deck[fcState.index];
+  if (!fcState.builder || (fcState.mode === 'cards' && card && fcState.builder.cardId !== card.id)) {
+    initFcSentenceBuilder(card || null);
+  }
+
+  const modeSwitcherHTML = `
+    <div class="inline-flex bg-ink/[0.045] p-1 rounded-full border border-ink/[0.06] mb-4">
+      <button type="button" onclick="setFlashcardMode('cards')" class="px-3.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all ${fcState.mode === 'cards' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray hover:text-ink'}">Cartes</button>
+      <button type="button" onclick="setFlashcardMode('builder')" class="px-3.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all ${fcState.mode === 'builder' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray hover:text-ink'}">Phrases</button>
+    </div>
+  `;
+
+  if (fcState.mode === 'builder') {
+    main.innerHTML = `
+      <div class="max-w-xl mx-auto animate-in">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          ${modeSwitcherHTML}
+          <span class="text-xs font-medium text-stonegray mb-4">${SENTENCES.length} phrases disponibles</span>
+        </div>
+        ${renderFcSentenceBuilderHTML(false)}
+      </div>
+    `;
+    return;
+  }
+
+  if (!card) {
+    main.innerHTML = `
+      <div class="max-w-md mx-auto text-center py-12 animate-in">
+        <p class="font-serif text-3xl text-ink">Aucune carte dans ce filtre</p>
+        <button onclick="changeFlashcardFilter('all')" class="mt-4 px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold">Voir tous mes mots vus</button>
+      </div>
+    `;
+    return;
+  }
+
+  const m = state.mastery[card.id] || 1;
+  const badge = m === 3
+    ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-jade-soft text-jade">Maîtrisé</span>`
+    : m === 2
+      ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gold-soft text-gold">Presque</span>`
+      : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-vermilion-soft text-vermilion">À revoir</span>`;
+
+  main.innerHTML = `
+    <div class="max-w-xl mx-auto animate-in">
+      <div class="flex items-center justify-between gap-2">
+        ${modeSwitcherHTML}
+        <span class="text-xs font-medium text-stonegray tabular-nums mb-4">Carte ${fcState.index + 1} / ${fcState.deck.length}</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="inline-flex max-w-full bg-ink/[0.045] p-1 rounded-full border border-ink/[0.06]">
+          <button onclick="changeFlashcardFilter('due')" class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${fcState.filter === 'due' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray'}">À réviser</button>
+          <button onclick="changeFlashcardFilter('all')" class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${fcState.filter === 'all' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray'}">Tous vus (${state.seenWords.length})</button>
+          <button onclick="changeFlashcardFilter('mastered')" class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${fcState.filter === 'mastered' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray'}">Maîtrisés (${getMasteredCount()})</button>
+        </div>
+      </div>
+
+      <div class="studio-card rounded-[28px] p-7 sm:p-9 text-center min-h-[390px] flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          ${badge}
+          <span class="text-[11px] font-semibold tracking-[0.1em] uppercase text-stonegray">Étape ${fcState.step} / 3</span>
+        </div>
+
+        <div class="my-5">
+          <div class="font-hanzi text-7xl sm:text-8xl font-semibold text-ink tracking-wide">${card.hanzi}</div>
+
+          <div class="mt-5 min-h-[2.2rem] flex items-center justify-center">
+            ${fcState.step >= 2
+              ? `<p class="text-2xl font-semibold tracking-wide animate-in">${renderPinyinHTML(card.pinyin, card.tones)}</p>`
+              : `<span class="text-xs text-stonegray/60">Pinyin masqué</span>`
+            }
+          </div>
+
+          <div class="flex items-center justify-center gap-2.5 mt-5">
+            <button onclick="speakChinese('${card.hanzi}', 1.0, this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-vermilion-soft text-vermilion border border-vermilion/20 font-semibold text-xs sm:text-sm hover:bg-vermilion hover:text-white transition-all">${ICONS.volume} Écouter</button>
+            <button onclick="speakChinese('${card.hanzi}', 0.65, this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-washi border border-ink/[0.08] text-ink font-medium text-xs sm:text-sm">${ICONS.slow} Lent</button>
+          </div>
+        </div>
+
+        ${fcState.step === 3 ? `
+          <div class="mt-4 pt-5 border-t border-ink/[0.07] animate-in">
+            <p class="font-serif text-3xl sm:text-4xl text-ink capitalize">${card.en}</p>
+            <p class="text-sm text-stonegray mt-0.5">${card.fr}</p>
+            <div class="mt-4 p-3.5 rounded-2xl bg-washi border border-ink/[0.06] text-left">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-stonegray">Exemple</span>
+                <button onclick="speakChinese('${card.example.hanzi}', 1.0, this)" class="inline-flex items-center gap-1 text-xs font-semibold text-vermilion">${ICONS.volume} Phrase</button>
+              </div>
+              <p class="font-hanzi text-base font-medium text-ink">${card.example.hanzi}</p>
+              <p class="text-xs text-stonegray">${card.example.pinyin}</p>
+              <p class="text-xs font-semibold text-ink mt-1">${card.example.en}</p>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="mt-4">
+        ${fcState.step === 1 ? `
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="fcRevealPinyin()" class="py-3.5 rounded-xl bg-white border border-ink/[0.1] hover:border-vermilion text-ink font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all">
+              ${ICONS.eye} Afficher le Pinyin
+            </button>
+            <button onclick="fcRevealEnglish()" class="btn-vermilion py-3.5 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all">
+              Voir en anglais ${ICONS.arrowRight}
+            </button>
+          </div>
+        ` : fcState.step === 2 ? `
+          <button onclick="fcRevealEnglish()" class="btn-vermilion w-full py-3.5 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all">
+            Voir en anglais ${ICONS.arrowRight}
+          </button>
+        ` : `
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="rateFlashcard(1)" class="py-3 rounded-xl bg-vermilion-soft border border-vermilion/25 text-vermilion font-semibold text-xs sm:text-sm hover:bg-vermilion hover:text-white transition-all">À revoir</button>
+            <button onclick="rateFlashcard(2)" class="py-3 rounded-xl bg-gold-soft border border-gold/30 text-gold font-semibold text-xs sm:text-sm hover:bg-gold hover:text-white transition-all">Presque</button>
+            <button onclick="rateFlashcard(3)" class="py-3 rounded-xl bg-jade-soft border border-jade/25 text-jade font-semibold text-xs sm:text-sm hover:bg-jade hover:text-white transition-all">Maîtrisé</button>
+          </div>
+        `}
+      </div>
+
+      ${fcState.step === 3 ? renderFcSentenceBuilderHTML(true) : ''}
+    </div>
+  `;
+}
+
+function changeFlashcardFilter(val) { fcState.filter = val; renderFlashcardsView(false); }
+function fcRevealPinyin() { if (fcState.step < 2) { fcState.step = 2; renderFlashcardsView(true); } }
+function fcRevealEnglish() { fcState.step = 3; renderFlashcardsView(true); }
+
+function rateFlashcard(level) {
+  const card = fcState.deck[fcState.index];
+  setWordMastery(card.id, level);
+  if (level === 1 && fcState.deck.length > 2) {
+    fcState.deck.splice(Math.min(fcState.index + 3, fcState.deck.length), 0, card);
+  }
+  fcState.index = (fcState.index + 1) % fcState.deck.length;
+  fcState.step = state.settings.globalPinyin ? 2 : 1;
+  initFcSentenceBuilder(fcState.deck[fcState.index] || null);
+  renderFlashcardsView(true);
+}
+
+/* ============================================================================
+   9. VIEW 3: "SHORTS" VERTICAL MOBILE-FIRST EXERCISE FEED
+   ============================================================================ */
+let shortsState = { source: 'all', cards: [], nextId: 1 };
+
+function getShortsPool() {
+  if (shortsState.source === 'seen' && state.seenWords.length >= 5) {
+    return VOCAB.filter(w => state.seenWords.includes(w.id));
+  }
+  return VOCAB;
+}
+
+function generateShortCard() {
+  const pool = getShortsPool();
+  const types = ['audio', 'hanzi', 'cloze', 'truefalse'];
+  const type = types[Math.floor(Math.random() * types.length)];
+  const word = pool[Math.floor(Math.random() * pool.length)];
+  const id = shortsState.nextId++;
+
+  if (type === 'audio' || type === 'hanzi') {
+    const distractors = VOCAB.filter(w => w.id !== word.id).sort(() => Math.random() - 0.5).slice(0, 3);
+    return { id, type, word, options: [word, ...distractors].sort(() => Math.random() - 0.5), showPinyin: state.settings.globalPinyin, answered: false, isCorrect: false, selectedIdx: null };
+  }
+  if (type === 'cloze') {
+    const sent = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
+    const valid = sent.words.filter(t => !['，', '？', '！', '。'].includes(t));
+    const blank = valid[Math.floor(Math.random() * valid.length)];
+    const distractors = VOCAB.filter(w => w.hanzi !== blank).sort(() => Math.random() - 0.5).slice(0, 3).map(w => w.hanzi);
+    return { id, type, word, sentence: sent, blank, options: [blank, ...distractors].sort(() => Math.random() - 0.5), showPinyin: state.settings.globalPinyin, answered: false, isCorrect: false, selectedIdx: null };
+  }
+  const isTrue = Math.random() > 0.5;
+  const fake = VOCAB.filter(w => w.id !== word.id)[Math.floor(Math.random() * (VOCAB.length - 1))];
+  return { id, type: 'truefalse', word, proposedEn: isTrue ? word.en : fake.en, proposedFr: isTrue ? word.fr : fake.fr, isTrue, showPinyin: state.settings.globalPinyin, answered: false, isCorrect: false, selectedIdx: null };
+}
+
+function renderShortsView() {
+  const main = document.getElementById('app-main');
+  if (shortsState.cards.length === 0) {
+    shortsState.source = state.seenWords.length >= 5 ? 'seen' : 'all';
+    for (let i = 0; i < 6; i++) shortsState.cards.push(generateShortCard());
+  }
+
+  main.innerHTML = `
+    <div class="max-w-md mx-auto relative animate-in">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="inline-flex bg-ink/[0.045] p-1 rounded-full border border-ink/[0.06]">
+          <button onclick="setShortsSource('seen')" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all ${shortsState.source === 'seen' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray'}">Mes mots vus</button>
+          <button onclick="setShortsSource('all')" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all ${shortsState.source === 'all' ? 'bg-white text-ink shadow-2xs' : 'text-stonegray'}">Tous (300)</button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-gold-soft border border-gold/25 px-3 py-1 rounded-full text-xs font-semibold text-ink">
+          <span class="text-gold">Série</span>
+          <span id="shorts-streak-val" class="tabular-nums">${state.shortsStreak}</span>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div id="shorts-feed" onscroll="onShortsScroll()" class="shorts-feed h-[72vh] min-h-[520px] max-h-[680px] overflow-y-scroll rounded-[28px] border border-ink/15 bg-ink shadow-xl">
+          ${shortsState.cards.map(c => buildShortCardHTML(c)).join('')}
+        </div>
+
+        <div class="hidden md:flex flex-col gap-2 absolute -right-14 top-1/2 -translate-y-1/2">
+          <button onclick="scrollShortBy(-1)" class="w-10 h-10 rounded-full bg-white border border-ink/[0.1] shadow-xs hover:border-vermilion flex items-center justify-center text-ink" title="Précédent">${ICONS.chevronUp}</button>
+          <button onclick="scrollShortBy(1)" class="w-10 h-10 rounded-full bg-white border border-ink/[0.1] shadow-xs hover:border-vermilion flex items-center justify-center text-ink" title="Suivant">${ICONS.chevronDown}</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function buildShortCardHTML(c) {
+  const audioText = c.type === 'cloze' ? c.sentence.hanzi : c.word.hanzi;
+  const isBookmarked = state.mastery[c.word.id] === 1 && state.seenWords.includes(c.word.id);
+
+  let bodyHtml = '';
+  if (c.type === 'audio') {
+    bodyHtml = `
+      <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold mb-3">Quiz Audio</span>
+      <p class="text-sm text-white/70 mb-6">Écoutez et choisissez le caractère</p>
+      <button onclick="speakChinese('${c.word.hanzi}', 1.0, this)" class="btn-vermilion w-20 h-20 rounded-full flex items-center justify-center mb-7 transition-transform hover:scale-105">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <div class="grid grid-cols-2 gap-2.5 w-full">
+        ${c.options.map((opt, idx) => {
+          let cls = 'bg-white/[0.07] border-white/10 text-white hover:bg-white/[0.14]';
+          if (c.answered) {
+            if (opt.id === c.word.id) cls = 'bg-jade border-jade text-white';
+            else if (idx === c.selectedIdx) cls = 'bg-vermilion border-vermilion text-white shake';
+            else cls = 'bg-white/[0.03] border-white/5 text-white/35';
+          }
+          return `<button onclick="answerShort(${c.id}, ${idx})" ${c.answered ? 'disabled' : ''} class="p-3.5 rounded-2xl border transition-all ${cls}">
+            <div class="font-hanzi text-2xl font-semibold">${opt.hanzi}</div>
+            ${c.showPinyin || c.answered ? `<div class="text-xs opacity-80 mt-0.5">${opt.pinyin}</div>` : ''}
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  } else if (c.type === 'hanzi') {
+    bodyHtml = `
+      <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-jade-light mb-2">Flash Caractère</span>
+      <div class="font-hanzi text-7xl font-semibold text-white my-3">${c.word.hanzi}</div>
+      <div class="min-h-[1.75rem] mb-6">
+        ${c.showPinyin || c.answered ? `<p class="text-lg font-medium text-gold">${c.word.pinyin}</p>` : `<span class="text-xs text-white/40">Pinyin masqué</span>`}
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 w-full">
+        ${c.options.map((opt, idx) => {
+          let cls = 'bg-white/[0.07] border-white/10 text-white hover:bg-white/[0.14]';
+          if (c.answered) {
+            if (opt.id === c.word.id) cls = 'bg-jade border-jade text-white';
+            else if (idx === c.selectedIdx) cls = 'bg-vermilion border-vermilion text-white shake';
+            else cls = 'bg-white/[0.03] border-white/5 text-white/35';
+          }
+          return `<button onclick="answerShort(${c.id}, ${idx})" ${c.answered ? 'disabled' : ''} class="p-3.5 rounded-2xl border transition-all ${cls}">
+            <div class="text-sm font-semibold capitalize">${opt.en}</div>
+            <div class="text-[11px] opacity-70 mt-0.5">${opt.fr}</div>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  } else if (c.type === 'cloze') {
+    const masked = c.sentence.hanzi.replace(c.blank, ' ___ ');
+    bodyHtml = `
+      <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60 mb-3">Phrase à trous</span>
+      <div class="font-hanzi text-2xl sm:text-3xl font-semibold text-white leading-snug mb-2">${c.answered ? c.sentence.hanzi : masked}</div>
+      ${c.showPinyin || c.answered ? `<p class="text-xs text-gold mb-2">${c.sentence.pinyin}</p>` : ''}
+      <p class="text-xs text-white/70 mb-6">${c.sentence.en}</p>
+      <div class="grid grid-cols-2 gap-2.5 w-full">
+        ${c.options.map((opt, idx) => {
+          let cls = 'bg-white/[0.07] border-white/10 text-white hover:bg-white/[0.14]';
+          if (c.answered) {
+            if (opt === c.blank) cls = 'bg-jade border-jade text-white';
+            else if (idx === c.selectedIdx) cls = 'bg-vermilion border-vermilion text-white shake';
+            else cls = 'bg-white/[0.03] border-white/5 text-white/35';
+          }
+          return `<button onclick="answerShort(${c.id}, ${idx})" ${c.answered ? 'disabled' : ''} class="p-3.5 rounded-2xl border font-hanzi text-xl font-semibold transition-all ${cls}">${opt}</button>`;
+        }).join('')}
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-vermilion-soft/80 mb-3">Vrai ou Faux</span>
+      <div class="font-hanzi text-6xl font-semibold text-white my-2">${c.word.hanzi}</div>
+      ${c.showPinyin || c.answered ? `<p class="text-base font-medium text-gold mb-2">${c.word.pinyin}</p>` : `<div class="h-6"></div>`}
+      <div class="bg-white/[0.07] border border-white/10 rounded-2xl px-5 py-3.5 mb-6 w-full">
+        <p class="text-[11px] text-white/50 uppercase tracking-wider">Signifie</p>
+        <p class="font-serif text-2xl text-white capitalize mt-0.5">${c.proposedEn}</p>
+        <p class="text-xs text-white/65">${c.proposedFr}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 w-full">
+        <button onclick="answerShort(${c.id}, 1)" ${c.answered ? 'disabled' : ''} class="py-3.5 rounded-2xl font-semibold text-sm border transition-all inline-flex items-center justify-center gap-1.5 ${
+          c.answered && c.isTrue ? 'bg-jade border-jade text-white' : c.answered && c.selectedIdx === 1 ? 'bg-vermilion border-vermilion text-white' : 'bg-white/[0.08] border-white/15 text-white hover:bg-jade/80'
+        }">${ICONS.check} Vrai</button>
+        <button onclick="answerShort(${c.id}, 0)" ${c.answered ? 'disabled' : ''} class="py-3.5 rounded-2xl font-semibold text-sm border transition-all inline-flex items-center justify-center gap-1.5 ${
+          c.answered && !c.isTrue ? 'bg-jade border-jade text-white' : c.answered && c.selectedIdx === 0 ? 'bg-vermilion border-vermilion text-white' : 'bg-white/[0.08] border-white/15 text-white hover:bg-vermilion/80'
+        }">${ICONS.x} Faux</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div id="short-${c.id}" class="short-card relative h-[72vh] min-h-[520px] max-h-[680px] w-full p-5 pr-16 flex flex-col items-center justify-center text-center bg-gradient-to-b from-[#1D1C1A] via-ink to-[#10100F] border-b border-white/[0.08]">
+      ${bodyHtml}
+
+      ${c.answered ? `
+        <div class="mt-5 w-full p-3.5 rounded-2xl bg-white/[0.08] border border-white/10 text-left animate-in">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold ${c.isCorrect ? 'text-jade-light' : 'text-vermilion-soft'}">${c.isCorrect ? 'Bien joué' : 'À retenir'}</span>
+            <button onclick="scrollShortBy(1)" class="text-xs font-semibold text-gold hover:underline">Suivant</button>
+          </div>
+          <p class="text-xs text-white/80 mt-1">
+            ${c.type === 'cloze' ? `${c.sentence.hanzi} — ${c.sentence.en}` : `${c.word.hanzi} (${c.word.pinyin}) : ${c.word.en} • ${c.word.fr}`}
+          </p>
+        </div>
+      ` : ''}
+
+      <!-- Minimalist Right Action Rail -->
+      <div class="absolute right-3 bottom-20 flex flex-col items-center gap-3">
+        <button onclick="speakChinese('${audioText}', 1.0, this)" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur-xs" title="Écouter">${ICONS.volume}</button>
+        <button onclick="speakChinese('${audioText}', 0.65, this)" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur-xs" title="Lent">${ICONS.slow}</button>
+        <button onclick="toggleShortPinyin(${c.id})" class="w-10 h-10 rounded-full ${c.showPinyin ? 'bg-gold text-ink' : 'bg-white/10 text-white'} flex items-center justify-center text-xs font-hanzi font-semibold backdrop-blur-xs" title="Pinyin">拼</button>
+        <button onclick="bookmarkShortWord(${c.word.id})" class="w-10 h-10 rounded-full ${isBookmarked ? 'bg-vermilion text-white' : 'bg-white/10 text-white'} flex items-center justify-center backdrop-blur-xs" title="Ajouter aux Flashcards">${ICONS.bookmark}</button>
+      </div>
+    </div>
+  `;
+}
+
+function setShortsSource(src) {
+  if (src === 'seen' && state.seenWords.length < 5) {
+    showToast('Découvrez au moins 5 mots dans les leçons pour ce filtre.');
+    return;
+  }
+  shortsState.source = src;
+  shortsState.cards = [];
+  renderShortsView();
+}
+
+function updateSingleShortCard(id) {
+  const c = shortsState.cards.find(x => x.id === id);
+  const el = document.getElementById(`short-${id}`);
+  if (c && el) el.outerHTML = buildShortCardHTML(c);
+}
+
+function toggleShortPinyin(id) {
+  const c = shortsState.cards.find(x => x.id === id);
+  if (!c) return;
+  c.showPinyin = !c.showPinyin;
+  updateSingleShortCard(id);
+}
+
+function bookmarkShortWord(wordId) {
+  setWordMastery(wordId, 1);
+  showToast('Mot ajouté en priorité dans vos Flashcards.');
+}
+
+function answerShort(id, idx) {
+  const c = shortsState.cards.find(x => x.id === id);
+  if (!c || c.answered) return;
+  c.answered = true;
+  c.selectedIdx = idx;
+  if (c.type === 'audio' || c.type === 'hanzi') c.isCorrect = c.options[idx].id === c.word.id;
+  else if (c.type === 'cloze') c.isCorrect = c.options[idx] === c.blank;
+  else c.isCorrect = (idx === 1) === c.isTrue;
+
+  state.shortsStreak = c.isCorrect ? state.shortsStreak + 1 : 0;
+  recordActivity(1);
+  saveState();
+  const streakEl = document.getElementById('shorts-streak-val');
+  if (streakEl) streakEl.textContent = state.shortsStreak;
+  speakChinese(c.type === 'cloze' ? c.sentence.hanzi : c.word.hanzi);
+  updateSingleShortCard(id);
+}
+
+function scrollShortBy(dir) {
+  const feed = document.getElementById('shorts-feed');
+  if (feed) feed.scrollBy({ top: dir * feed.clientHeight, behavior: 'smooth' });
+}
+
+function onShortsScroll() {
+  const feed = document.getElementById('shorts-feed');
+  if (!feed) return;
+  if (feed.scrollTop + feed.clientHeight >= feed.scrollHeight - feed.clientHeight * 1.5) {
+    for (let i = 0; i < 4; i++) {
+      const nc = generateShortCard();
+      shortsState.cards.push(nc);
+      feed.insertAdjacentHTML('beforeend', buildShortCardHTML(nc));
+    }
+  }
+}
+
+/* ============================================================================
+   10. VIEW 4: LEXIQUE COMPLET (150 WORDS, SEARCH, TONE COLORS)
+   ============================================================================ */
+let lexFilter = { query: '', theme: 'all', status: 'all' };
+let lexOpenPinyin = {};
+
+function renderLexiqueView() {
+  const main = document.getElementById('app-main');
+  const q = lexFilter.query.trim().toLowerCase();
+  const qPlain = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  const filtered = VOCAB.filter(w => {
+    if (lexFilter.theme !== 'all' && w.themeId !== parseInt(lexFilter.theme, 10)) return false;
+    const isSeen = state.seenWords.includes(w.id);
+    const m = state.mastery[w.id] || 0;
+    if (lexFilter.status === 'seen' && !isSeen) return false;
+    if (lexFilter.status === 'mastered' && m !== 3) return false;
+    if (lexFilter.status === 'unseen' && isSeen) return false;
+    if (q) {
+      return w.hanzi.includes(q)
+        || w.pinyin.toLowerCase().includes(q)
+        || w.pinyinPlain.includes(qPlain)
+        || w.en.toLowerCase().includes(q)
+        || w.fr.toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  main.innerHTML = `
+    <div class="animate-in">
+      <div class="studio-card rounded-[24px] p-5 sm:p-6 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-stonegray">Répertoire officiel</p>
+            <h2 class="font-serif text-3xl text-ink mt-0.5">Lexique HSK 1 <span class="text-stonegray text-xl">(${filtered.length})</span></h2>
+          </div>
+          <div class="relative w-full sm:w-80">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stonegray">${ICONS.search}</span>
+            <input type="text" value="${lexFilter.query}" oninput="updateLexFilter('query', this.value)" placeholder="Hanzi, Pinyin, anglais, français..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-washi border border-ink/[0.09] text-sm focus:outline-none focus:border-vermilion">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-ink/[0.06]">
+          <div class="flex flex-wrap gap-2">
+            <select onchange="updateLexFilter('theme', this.value)" class="px-3 py-2 rounded-xl bg-washi border border-ink/[0.09] text-xs font-medium text-ink focus:outline-none">
+              <option value="all">Toutes les leçons</option>
+              ${THEMES.map(t => `<option value="${t.id}" ${lexFilter.theme == t.id ? 'selected' : ''}>Leçon ${t.num} • ${t.title}</option>`).join('')}
+            </select>
+            <select onchange="updateLexFilter('status', this.value)" class="px-3 py-2 rounded-xl bg-washi border border-ink/[0.09] text-xs font-medium text-ink focus:outline-none">
+              <option value="all" ${lexFilter.status === 'all' ? 'selected' : ''}>Tous les statuts</option>
+              <option value="seen" ${lexFilter.status === 'seen' ? 'selected' : ''}>Vus (${state.seenWords.length})</option>
+              <option value="mastered" ${lexFilter.status === 'mastered' ? 'selected' : ''}>Maîtrisés (${getMasteredCount()})</option>
+              <option value="unseen" ${lexFilter.status === 'unseen' ? 'selected' : ''}>Non vus</option>
+            </select>
+          </div>
+
+          <!-- Tone Colors Toggle -->
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-stonegray cursor-pointer select-none">
+            <input type="checkbox" ${state.settings.toneColors ? 'checked' : ''} onchange="toggleToneColors(this.checked)" class="w-4 h-4 accent-vermilion rounded cursor-pointer">
+            <span>Coloration des 4 tons</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        ${filtered.map(w => {
+          const isSeen = state.seenWords.includes(w.id);
+          const m = state.mastery[w.id] || 0;
+          const badge = m === 3
+            ? `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-jade-soft text-jade">Maîtrisé</span>`
+            : isSeen
+              ? `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-gold-soft text-gold">Vu</span>`
+              : `<span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-washi text-stonegray border border-ink/[0.06]">Nouveau</span>`;
+          const showP = state.settings.globalPinyin || Boolean(lexOpenPinyin[w.id]);
+
+          return `
+            <div class="studio-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="speakChinese('${w.hanzi}', 1.0, this)" class="w-9 h-9 rounded-xl bg-vermilion-soft text-vermilion flex items-center justify-center hover:bg-vermilion hover:text-white transition-colors" title="Écouter">${ICONS.volume}</button>
+                  <button onclick="speakChinese('${w.hanzi}', 0.65, this)" class="w-8 h-9 rounded-xl bg-washi text-stonegray hover:text-ink flex items-center justify-center transition-colors" title="Écouter lentement">${ICONS.slow}</button>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="font-hanzi text-2xl font-semibold text-ink">${w.hanzi}</span>
+                    ${showP
+                      ? `<span class="text-sm font-semibold">${renderPinyinHTML(w.pinyin, w.tones)}</span>`
+                      : `<button onclick="toggleLexPinyin(${w.id})" class="inline-flex items-center gap-1 text-[11px] font-medium text-stonegray bg-washi border border-ink/[0.08] px-2.5 py-0.5 rounded-full hover:text-ink">${ICONS.eye} Pinyin</button>`
+                    }
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium text-ink truncate mt-0.5 capitalize">${w.en} <span class="text-stonegray font-normal normal-case">• ${w.fr}</span></p>
+                </div>
+              </div>
+              <div class="shrink-0">${badge}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function updateLexFilter(key, val) { lexFilter[key] = val; renderLexiqueView(); }
+function toggleLexPinyin(id) { lexOpenPinyin[id] = !lexOpenPinyin[id]; renderLexiqueView(); }
+function toggleToneColors(checked) { state.settings.toneColors = checked; saveState(); renderLexiqueView(); }
+
+/* ============================================================================
+   11. INITIALIZATION
+   ============================================================================ */
+function initApp() {
+  initNavIcons();
+  updateHeaderUI();
+  navigate('lessons');
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSK Studio — Interactive Mandarin Chinese Learning Suite</title>
+  <meta name="description" content="Two standalone, editorial Mandarin Chinese web apps covering 800 unique words across HSK 1 (300 words) and HSK 2 (500 words) with interactive flashcards, sentence building, Chinese typing, Shorts, and Quizlet-style handwriting practice." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='32' y='43' font-size='32' font-family='serif' font-weight='bold' text-anchor='middle' fill='white'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --ink: #0F172A;
+      --muted: #526074;
+      --vermilion: #C93B2B;
+      --vermilion-dark: #A82A1C;
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E3A8A;
+      --border: rgba(15, 23, 42, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(201, 59, 43, 0.06), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.07), transparent 40%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      padding: 2rem 1.25rem 3rem;
+    }
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 0.85rem;
+    }
+    header p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 14px 34px -14px rgba(15, 23, 42, 0.09);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05), 0 24px 44px -14px rgba(15, 23, 42, 0.14);
+    }
+    .card.hsk1 { background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%); }
+    .card.hsk1:hover { border-color: rgba(201, 59, 43, 0.3); }
+    .card.hsk2 { background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%); }
+    .card.hsk2:hover { border-color: rgba(29, 78, 216, 0.3); }
+    .watermark {
+      position: absolute;
+      right: -6px;
+      top: -14px;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 7.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(15, 23, 42, 0.035);
+      pointer-events: none;
+      user-select: none;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px 12px 11px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.32), 0 6px 14px -4px rgba(15, 23, 42, 0.25);
+      flex-shrink: 0;
+    }
+    .hsk1 .seal { background: linear-gradient(145deg, #CF3F2F 0%, #A82A1C 100%); }
+    .hsk2 .seal { background: linear-gradient(145deg, #2563EB 0%, #1E3A8A 100%); }
+    .level-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hsk1 .level-meta { color: var(--vermilion); }
+    .hsk2 .level-meta { color: var(--cobalt); }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      z-index: 1;
+    }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.045);
+      color: var(--ink);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: 14px;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      transition: filter 0.2s ease;
+    }
+    .card:hover .cta { filter: brightness(1.06); }
+    .hsk1 .cta { background: linear-gradient(180deg, #C93B2B 0%, #A82A1C 100%); }
+    .hsk2 .cta { background: linear-gradient(180deg, #2563EB 0%, #1E40AF 100%); }
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(15,23,42,0.2); }
+    footer a:hover { border-color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Mandarin Chinese Learning Suite • 800 Unique Words</div>
+      <h1>HSK Studio</h1>
+      <p>Two standalone, zero-backend web applications designed for focused daily practice. Independent local progress tracking, native audio, Hanzi-first pedagogy, and responsive mobile layouts.</p>
+    </header>
+
+    <main class="grid">
+      <a href="./HSK_1_Studio_-_Apprendre_le_Chinois.html" class="card hsk1">
+        <div class="watermark" aria-hidden="true">中文</div>
+        <div>
+          <div class="top">
+            <div class="seal">汉</div>
+            <div>
+              <div class="level-meta">Washi &amp; Vermilion Edition</div>
+              <div style="font-size:0.82rem;color:var(--muted);">Level 1 Foundation</div>
+            </div>
+          </div>
+          <h2>HSK 1 Studio</h2>
+          <p class="desc">Build your Mandarin foundations with progressive thematic lessons, 3-step flashcards, dual-mode sentence building (word tiles &amp; Chinese typing), Shorts, and a searchable tone-colored lexicon.</p>
+          <div class="stats">
+            <span class="pill">300 Words</span>
+            <span class="pill">20 Lessons</span>
+            <span class="pill">80 Sentences</span>
+            <span class="pill">Tiles &amp; Typing</span>
+          </div>
+        </div>
+        <div class="cta">Launch HSK 1 Studio &rarr;</div>
+      </a>
+
+      <a href="./HSK_2_Studio_-_Apprendre_le_Chinois.html" class="card hsk2">
+        <div class="watermark" aria-hidden="true">进阶</div>
+        <div>
+          <div class="top">
+            <div class="seal">进</div>
+            <div>
+              <div class="level-meta">Qinghua Cobalt &amp; Celadon Edition</div>
+              <div style="font-size:0.82rem;color:var(--muted);">Level 2 Expansion</div>
+            </div>
+          </div>
+          <h2>HSK 2 Studio</h2>
+          <p class="desc">Advance with 500 brand-new HSK 2 words (zero overlap with HSK 1), randomized lessons, full dual-mode sentence construction, Shorts, lexicon, and a dedicated Quizlet-style calligraphy Handwriting studio.</p>
+          <div class="stats">
+            <span class="pill">500 New Words</span>
+            <span class="pill">25 Lessons</span>
+            <span class="pill">100 Sentences</span>
+            <span class="pill">Handwriting Studio</span>
+          </div>
+        </div>
+        <div class="cta">Launch HSK 2 Studio &rarr;</div>
+      </a>
+    </main>
+
+    <footer>
+      Open-source under MIT License &middot; Works completely offline after initial font/CSS load &middot; Progress saved in browser <code>localStorage</code>
+    </footer>
+  </div>
+</body>
+</html>
